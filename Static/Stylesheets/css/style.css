@@ -1,0 +1,1640 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,200;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Global Inter font application */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Apply Inter to all common elements */
+h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, select, label, li, td, th {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+footer {
+  margin: 0%;
+  margin-top: 30px;
+  padding: 1.5% 5%;
+  box-sizing: border-box;
+  background-color: #2c3dbf;
+  display: flex;
+  height: fit-content;
+  justify-content: space-between; }
+  footer div {
+    width: 29%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; }
+  footer .logosocials {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; }
+    footer .logosocials h2 {
+      font-size: 30px;
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px; }
+    footer .logosocials .socials {
+      width: fit-content;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: #e9e9e9;
+      display: flex;
+      flex-direction: row;
+      column-gap: 20px; }
+      footer .logosocials .socials img {
+        width: 35px; }
+  footer .Instant-link a {
+    color: white;
+    text-decoration: none;
+    margin-bottom: 5px; }
+  footer .contacts label {
+    color: white;
+    font-size: 15px; }
+    footer .contacts label input {
+      margin-top: 10px;
+      margin-bottom: 5px;
+      width: 80%; }
+  footer .contacts .entries {
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; }
+    footer .contacts .entries a {
+      width: 49%;
+      padding: 10px 5px;
+      text-align: center;
+      border-radius: 5px;
+      background-color: #e9e9e980;
+      color: white;
+      text-decoration: none;
+      margin-bottom: 5px;
+      color: black; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.navigation-container {
+  width: 100%;
+  padding: 5px 5%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px; }
+
+.navbar li a, .fresh li a {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-size: 15px; }
+
+.mainlogo {
+  width: 25%; }
+
+.nav-logo {
+  width: 150px;
+  margin: 5px 7% 5px 5px; }
+
+.navbar {
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  column-gap: 20px;
+  height: 100%;
+  padding: 5px;
+  box-sizing: border-box; }
+  .navbar li {
+    padding: 3px 15px;
+    display: flex;
+    align-items: center; }
+    .navbar li a {
+      border-bottom: 3px solid white;
+      display: flex; }
+      .navbar li a span {
+        display: flex;
+        align-items: center;
+        padding-left: 5px; }
+        .navbar li a span img {
+          margin: auto;
+          transform: rotate(90deg);
+          width: 15px; }
+  .navbar a:hover {
+    border-bottom: 3px solid #2c3dbf; }
+
+.userprofile {
+  position: relative;
+  z-index: 1; }
+  .userprofile img {
+    width: 50px; }
+  .userprofile .profile {
+    width: 150px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: -100px;
+    right: 5px;
+    padding: 5px 10px;
+    background-color: white;
+    visibility: hidden;
+    border: 1px solid #ececec; }
+    .userprofile .profile li:hover {
+      transform: scale(1.04); }
+    .userprofile .profile li {
+      transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+      margin-top: 10px;
+      margin-bottom: 10px;
+      text-transform: capitalize;
+      padding-left: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #c7bca1; }
+      .userprofile .profile li a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; }
+        .userprofile .profile li a span {
+          margin-right: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center; }
+          .userprofile .profile li a span img {
+            width: 20px; }
+
+.profile.active {
+  visibility: visible;
+  z-index: 1000;
+  pointer-events: all; }
+
+.optional {
+  display: flex;
+  width: 25%;
+  justify-content: flex-end; }
+
+.profile li:last-child {
+  border-bottom: 0px; }
+
+.fresh {
+  display: flex;
+  padding: 10px 5px;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  column-gap: 15px; }
+  .fresh li {
+    padding: 8px 20px;
+    border-radius: 5px;
+    background-color: #2c3dbf; }
+    .fresh li a {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative; }
+
+form {
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: fit-content;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 0; }
+
+label {
+  font-family: "SF UI Display";
+  font-size: 20px;
+  color: black;
+  margin-bottom: 5px;
+  font-weight: 500; }
+
+select {
+  width: 350px;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 0;
+  background-color: #e9e9e9;
+  border-radius: 5px;
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-family: "SF UI Display"; }
+
+input[type="submit"] {
+  background-color: #2c3dbf;
+  color: white;
+  font-weight: 500;
+  margin-top: 15px;
+  letter-spacing: 1.5px;
+  font-size: 17px;
+  font-family: "SF UI Display";
+  cursor: pointer; }
+
+a {
+  font-family: "SF UI Display";
+  font-size: 15px; }
+
+.form-logo {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 100px; }
+
+.login-header {
+  font-size: 25px;
+  font-weight: 600; }
+
+.admin-header {
+  font-size: 35px;
+  font-weight: 600; }
+
+.admin-image {
+  width: 300px; }
+
+.emp-image {
+  width: 300px; }
+
+.error-message {
+  width: fit-content;
+  padding: 5px 15px;
+  color: #ffffff;
+  border-radius: 3px;
+  font-weight: "SF UI Display";
+  background-color: #ff0032; }
+
+.errorcontainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 30px;
+  box-sizing: border-box; }
+  .errorcontainer img {
+    width: 40%; }
+  .errorcontainer .errorheader {
+    font-size: 50px;
+    font-family: "Montserrat";
+    color: #2c3dbf;
+    margin: 10px; }
+  .errorcontainer p {
+    font-size: 30px;
+    margin: 0;
+    margin-top: 10px; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.emp-profile {
+  width: 95%;
+  margin: 10px auto;
+  background-color: #2c3dbf;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  display: flex; }
+
+.outer-image-container {
+  width: 30%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center; }
+  .outer-image-container .emp-img {
+    background-color: white;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%; }
+    .outer-image-container .emp-img img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%; }
+
+.emp-details {
+  padding: 10px;
+  width: 70%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap; }
+  .emp-details .emp-detail-pack {
+    width: 45%; }
+    .emp-details .emp-detail-pack h3 {
+      margin: 10px auto;
+      font-size: 25px;
+      color: white; }
+    .emp-details .emp-detail-pack p {
+      font-size: 18px;
+      color: white; }
+
+.emp-detail-pack:nth-child(5) {
+  width: 94%; }
+  .emp-detail-pack:nth-child(5) button {
+    width: 200px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    font-family: Montserrat;
+    font-weight: 600;
+    border-radius: 5px;
+    border: 0px;
+    cursor: pointer; }
+
+.btn-medium {
+  height: 45px;
+  border: 0;
+  background-color: #2c3dbf;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: "SF UI Display";
+  color: #ffffff;
+  width: 250px;
+  background-color: #ffffff;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-decoration: none;
+  color: black; }
+
+table {
+  width: 100%;
+  box-sizing: border-box;
+  border-spacing: 10px; }
+  table tr th {
+    background-color: #2c3dbf;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    font-family: "Poppins";
+    font-weight: 600; }
+  table tr td {
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #e9e9e9;
+    border-radius: 5px;
+    font-family: "SF UI Display"; }
+
+.dashboard-container {
+  width: 95%;
+  height: 300px;
+  margin: 20px auto;
+  column-gap: 2%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap; }
+  .dashboard-container .work-navigation {
+    width: 20%;
+    border: 1px solid #e9e9e9;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box; }
+    .dashboard-container .work-navigation li {
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      background-color: #2c3dbf;
+      color: white;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border-radius: 5px;
+      font-family: "SF UI Display";
+      cursor: pointer; }
+  .dashboard-container .task {
+    display: block;
+    width: 78%;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    height: 100%;
+    overflow: scroll;
+    overflow-x: hidden;
+    position: relative; }
+    .dashboard-container .task h3 {
+      font-weight: 500;
+      font-size: 25px;
+      top: 10px;
+      width: 95%;
+      margin-left: 10px;
+      background-color: white; }
+
+.disable {
+  display: none !important; }
+
+.task::-webkit-scrollbar {
+  width: 10px;
+  border-radius: 5px;
+  background-color: #e9e9e9; }
+
+.task::-webkit-scrollbar-thumb {
+  width: 9px;
+  border-radius: 5px;
+  background-color: #2c3dbf; }
+
+td form {
+  padding: 0px;
+  background-color: transparent; }
+  td form button {
+    border: 0px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.dashboardcontainer {
+  width: 100%;
+  padding: 0.5% 1%;
+  padding-bottom: 0;
+  box-sizing: border-box; }
+  .dashboardcontainer .sidebar {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 25px;
+    height: 50px;
+    display: flex;
+    flex-direction: row;
+    background-color: #e9e9e9;
+    justify-content: space-between; }
+    .dashboardcontainer .sidebar .profile {
+      box-sizing: border-box;
+      font-family: "SF UI Display";
+      font-size: 18px;
+      text-align: center;
+      position: relative; }
+      .dashboardcontainer .sidebar .profile p {
+        font-family: "SF UI Display";
+        font-size: 18px;
+        color: #ffffff; }
+      .dashboardcontainer .sidebar .profile img {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        left: -131px;
+        top: 2px;
+        z-index: 1000;
+        margin-right: 40px;
+        border-radius: 50%; }
+      .dashboardcontainer .sidebar .profile a {
+        display: block;
+        width: 80px;
+        padding: 12px;
+        color: white;
+        padding-left: 40px;
+        text-decoration: none;
+        background-color: #2c3dbf;
+        border-radius: 25px;
+        position: absolute;
+        top: 0px;
+        box-sizing: content-box;
+        right: 0px; }
+    .dashboardcontainer .sidebar .links {
+      box-sizing: border-box;
+      display: flex;
+      column-gap: 10px; }
+      .dashboardcontainer .sidebar .links a {
+        display: block;
+        width: fit-content;
+        padding: 10px 15px;
+        height: 40px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        font-size: 15px;
+        font-family: "SF UI Display";
+        color: black;
+        text-decoration: none;
+        border-radius: 25px; }
+      .dashboardcontainer .sidebar .links a:hover {
+        color: #e9e9e9;
+        background-color: #2c3dbf; }
+      .dashboardcontainer .sidebar .links a.active {
+        color: #e9e9e9;
+        background-color: #2c3dbf; }
+    .dashboardcontainer .sidebar button {
+      height: 45px;
+      border: 0;
+      background-color: #2c3dbf;
+      border-radius: 5px;
+      font-size: 15px;
+      font-family: "SF UI Display";
+      color: #ffffff;
+      width: 100%;
+      background-color: white;
+      align-self: flex-end; }
+      .dashboardcontainer .sidebar button a {
+        text-decoration: none;
+        color: black;
+        font-size: 17px;
+        font-weight: 600; }
+  .dashboardcontainer .dashboard {
+    width: 100%;
+    height: 100%;
+    min-height: 97vh;
+    padding: 10px;
+    margin-top: 10px;
+    box-sizing: border-box;
+    background-color: transparent;
+    border-radius: 5px; }
+    .dashboardcontainer .dashboard h1 {
+      width: 100%;
+      font-size: 25px;
+      font-weight: 600;
+      text-align: left; }
+
+.admindetails {
+  height: 100%; }
+
+.adminprofileform,
+.workallotment,
+.adminpaneforms {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px;
+  align-content: space-between;
+  flex-direction: row;
+  min-height: 90vh;
+  border-radius: 5px; }
+  .adminprofileform .wrapped,
+  .workallotment .wrapped,
+  .adminpaneforms .wrapped {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scroll-snap-type: proximity;
+    display: flex;
+    column-gap: 5%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    flex-direction: row;
+    height: 590px; }
+    .adminprofileform .wrapped h1,
+    .workallotment .wrapped h1,
+    .adminpaneforms .wrapped h1 {
+      width: 100%;
+      font-size: 40px;
+      font-weight: 600;
+      margin-top: 10px; }
+    .adminprofileform .wrapped label,
+    .workallotment .wrapped label,
+    .adminpaneforms .wrapped label {
+      width: 40%;
+      margin-bottom: 40px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column; }
+      .adminprofileform .wrapped label input,
+      .adminprofileform .wrapped label select,
+      .workallotment .wrapped label input,
+      .workallotment .wrapped label select,
+      .adminpaneforms .wrapped label input,
+      .adminpaneforms .wrapped label select {
+        margin-top: 10px; }
+    .adminprofileform .wrapped p,
+    .workallotment .wrapped p,
+    .adminpaneforms .wrapped p {
+      width: 100%;
+      font-size: 24px; }
+  .adminprofileform .submitbutton,
+  .workallotment .submitbutton,
+  .adminpaneforms .submitbutton {
+    width: 100%;
+    padding-right: 20px;
+    display: flex;
+    justify-content: flex-end; }
+
+textarea {
+  width: 350px;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 0;
+  background-color: #e9e9e9;
+  border-radius: 5px;
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-family: "SF UI Display";
+  width: 100% !important;
+  min-height: 200px;
+  margin-top: 10px; }
+
+.active {
+  pointer-events: none;
+  background-color: #ffffff; }
+
+.timeerror {
+  position: absolute;
+  padding: 10px;
+  margin: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer; }
+
+input[type="date"] {
+  cursor: pointer; }
+
+input#file-upload-button {
+  background-color: antiquewhite; }
+
+.testrides {
+  width: 100%;
+  height: 690px;
+  overflow: scroll;
+  overflow-x: hidden;
+  border-radius: 5px;
+  position: relative;
+  background-color: #ffffff; }
+  .testrides table tr:nth-child(1) {
+    position: sticky;
+    top: 0;
+    left: 0; }
+  .testrides .emptymessage {
+    position: absolute;
+    font-size: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%); }
+
+.workcontainer {
+  background-color: #ffffff;
+  position: relative;
+  height: 100%; }
+  .workcontainer .emptyrecord {
+    position: absolute;
+    top: 50%;
+    left: -50%;
+    transform: translateX(-50%); }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+h1 {
+  font-family: "Poppins";
+  text-align: center;
+  margin: 10px;
+  font-size: 20px; }
+
+.main-container {
+  width: 75%;
+  padding: 10px;
+  padding-top: 0;
+  box-sizing: border-box;
+  height: 600px;
+  overflow: scroll;
+  overflow-x: hidden; }
+  .main-container .cars {
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    column-gap: 40px;
+    padding-top: 0px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border-radius: 5px; }
+    .main-container .cars .card {
+      width: 320px;
+      background-color: #e9e9e9;
+      border-radius: 15px;
+      border: 0.5px solid #e9e9e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px;
+      margin-bottom: 25px; }
+      .main-container .cars .card .imgcontainer {
+        height: 200px;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center; }
+        .main-container .cars .card .imgcontainer img {
+          border-radius: 15px;
+          width: 100%;
+          height: 100%; }
+      .main-container .cars .card .aboutcars {
+        padding: 10px;
+        padding-top: 0px; }
+        .main-container .cars .card .aboutcars h6 {
+          font-size: 22px;
+          font-family: "Poppins";
+          font-weight: 600;
+          text-align: center;
+          margin: 5px; }
+        .main-container .cars .card .aboutcars p {
+          width: fit-content;
+          padding: 2px 5px;
+          margin: 10px auto;
+          background-color: #e9e9e9;
+          border-radius: 3px;
+          font-family: "Montserrat"; }
+        .main-container .cars .card .aboutcars .idname {
+          padding: 5px;
+          border-radius: 5px;
+          background-color: black;
+          color: white; }
+        .main-container .cars .card .aboutcars a {
+          height: 45px;
+          border: 0;
+          background-color: #2c3dbf;
+          border-radius: 5px;
+          font-size: 15px;
+          font-family: "SF UI Display";
+          color: #ffffff;
+          width: 100%;
+          margin-top: 10px;
+          display: block;
+          width: 100%;
+          height: fit-content;
+          padding: 10px;
+          text-decoration: none;
+          color: black;
+          font-weight: 500;
+          color: #ffffff;
+          text-align: center;
+          text-transform: capitalize; }
+        .main-container .cars .card .aboutcars .characteristics {
+          width: 100%;
+          display: flex;
+          justify-content: space-between; }
+          .main-container .cars .card .aboutcars .characteristics div {
+            width: 24%;
+            display: flex;
+            flex-direction: column;
+            align-items: center; }
+            .main-container .cars .card .aboutcars .characteristics div img {
+              width: 70%;
+              padding: 10px;
+              border-radius: 10px;
+              background-color: #c3c8ec; }
+            .main-container .cars .card .aboutcars .characteristics div p {
+              font-size: 12px;
+              margin: 0;
+              font-family: "SF UI Display";
+              margin-top: 5px;
+              color: black; }
+
+.main-container::-webkit-scrollbar {
+  display: none; }
+
+.carcontainer {
+  width: 100%;
+  padding: 10px 2%;
+  box-sizing: border-box;
+  display: flex; }
+  .carcontainer .filter {
+    width: 22%;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #e9e9e9; }
+    .carcontainer .filter h2 {
+      font-size: 25px;
+      width: 100%;
+      text-align: center;
+      font-weight: 500; }
+    .carcontainer .filter p {
+      font-size: 20px;
+      margin: 10px 0; }
+    .carcontainer .filter #output,
+    .carcontainer .filter #yearoutput {
+      text-align: center;
+      width: fit-content;
+      padding: 2px 8px;
+      background-color: transparent;
+      border-radius: 3px;
+      margin: 0 auto;
+      color: white;
+      background-color: #2c3dbf; }
+    .carcontainer .filter form {
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: transparent; }
+    .carcontainer .filter input {
+      width: 100%;
+      padding: 0; }
+    .carcontainer .filter select {
+      width: 100%;
+      background-color: #ffffff;
+      border: 0; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.indexcontainer {
+  width: 95%;
+  height: 620px;
+  margin: 0 auto;
+  border-radius: 15px;
+  background-position: bottom right;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  background-image: url("../../Images/website/landingBg.svg");
+  flex-direction: column;
+  justify-content: space-evenly; }
+  .indexcontainer .indexcontent {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    background-image: linear-gradient(20deg, black 40%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-left: 35px;
+    box-sizing: border-box; }
+    .indexcontainer .indexcontent h1, .indexcontainer .indexcontent p {
+      width: 40%;
+      margin: 0;
+      padding: 10px;
+      color: white;
+      text-align: left; }
+    .indexcontainer .indexcontent h1 {
+      margin-top: 30px;
+      font-size: 70px;
+      line-height: 1em; }
+    .indexcontainer .indexcontent .searchbar {
+      box-sizing: border-box;
+      margin-top: 20px;
+      padding: 1px;
+      display: flex;
+      align-items: center;
+      background-color: white;
+      border-radius: 25px; }
+      .indexcontainer .indexcontent .searchbar button {
+        height: 45px;
+        border-radius: 25px;
+        border: 0;
+        background-color: #2c3dbf;
+        width: 60px;
+        margin: 1px; }
+      .indexcontainer .indexcontent .searchbar input {
+        margin-bottom: 0;
+        border-radius: 25px;
+        background-color: white;
+        padding-left: 20px; }
+  .indexcontainer p {
+    font-size: 30px; }
+  .indexcontainer a {
+    display: block;
+    bottom: 20px;
+    left: 5%;
+    position: absolute;
+    background-color: white !important;
+    color: black !important;
+    text-align: center;
+    height: 45px;
+    border: 0;
+    background-color: #2c3dbf;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: "SF UI Display";
+    color: #ffffff;
+    width: 300px;
+    padding: 13px;
+    text-decoration: none;
+    box-sizing: border-box; }
+
+.qualities {
+  width: 100%;
+  padding: 3%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px; }
+  .qualities .trust-indi {
+    padding: 0;
+    width: 24%;
+    box-sizing: border-box;
+    border-radius: 10px; }
+    .qualities .trust-indi a {
+      display: block;
+      width: 100%;
+      border-radius: 10px; }
+      .qualities .trust-indi a img {
+        width: 100%;
+        border-radius: 10px; }
+
+.features {
+  width: 100%;
+  padding: 0 3%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; }
+  .features h2 {
+    font-size: 40px;
+    text-align: center;
+    width: 100%;
+    font-weight: 500;
+    margin-bottom: 20px; }
+  .features .feature {
+    width: 24%;
+    display: flex;
+    align-items: center;
+    background-color: #ececec;
+    border-radius: 5px;
+    padding: 20px 10px; }
+    .features .feature img {
+      width: 70px;
+      height: 70px; }
+    .features .feature .fcontent {
+      padding-left: 20px; }
+      .features .feature .fcontent h2 {
+        font-size: 25px;
+        margin-bottom: 0px;
+        font-weight: 500;
+        line-height: 1.1em;
+        text-align: left; }
+      .features .feature .fcontent p {
+        margin-top: 5px;
+        margin-bottom: 0;
+        font-size: "SF UI Display2"; }
+  .features .feature:nth-child(4) {
+    border-right: 0px; }
+
+.featured-cars {
+  width: 100%;
+  padding: 3%;
+  position: relative; }
+  .featured-cars .products-container {
+    width: fit-content;
+    padding: 10px;
+    display: flex;
+    overflow: hidden;
+    column-gap: 100px; }
+    .featured-cars .products-container .productSet {
+      width: fit-content;
+      padding: 10px;
+      display: flex;
+      column-gap: 30px;
+      border: 1px solid black; }
+      .featured-cars .products-container .productSet .product {
+        width: 220px;
+        background-color: white;
+        flex: 1; }
+        .featured-cars .products-container .productSet .product h2 {
+          font-size: 20px; }
+        .featured-cars .products-container .productSet .product img {
+          width: 100%; }
+        .featured-cars .products-container .productSet .product .characteristics {
+          width: 100%;
+          display: flex;
+          justify-content: space-between; }
+          .featured-cars .products-container .productSet .product .characteristics div {
+            width: 24%;
+            display: flex;
+            flex-direction: column;
+            align-items: center; }
+            .featured-cars .products-container .productSet .product .characteristics div img {
+              width: 70%;
+              padding: 10px;
+              border-radius: 10px;
+              background-color: #c3c8ec; }
+            .featured-cars .products-container .productSet .product .characteristics div p {
+              font-size: 12px;
+              margin: 0;
+              margin-top: 5px;
+              color: #e9e9e9; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.cardisplaycontainer {
+  width: 100%;
+  padding: 3% 3% 10px;
+  height: 500px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between; }
+  .cardisplaycontainer .carousel {
+    width: 55%;
+    height: 100%; }
+    .cardisplaycontainer .carousel .carousel-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px; }
+  .cardisplaycontainer .cardetailscontainer {
+    width: 42%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; }
+    .cardisplaycontainer .cardetailscontainer h2 {
+      font-size: 80px !important;
+      font-family: "Poppins" !important; }
+    .cardisplaycontainer .cardetailscontainer p {
+      font-size: 20px;
+      font-family: 15px;
+      margin-bottom: 20px; }
+    .cardisplaycontainer .cardetailscontainer button {
+      height: 45px;
+      border: 0;
+      background-color: #2c3dbf;
+      border-radius: 5px;
+      font-size: 15px;
+      font-family: "SF UI Display";
+      color: #ffffff;
+      width: 100%; }
+      .cardisplaycontainer .cardetailscontainer button a {
+        color: white;
+        text-decoration: none; }
+
+.specificationheader {
+  width: 100%;
+  padding: 4% 5% 10px;
+  font-size: 30px;
+  font-family: "Poppins";
+  font-weight: 500;
+  text-decoration: 4px underline #2c3dbf; }
+
+.specificationContainer {
+  width: 100%;
+  padding: 2% 5%;
+  column-gap: 50px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; }
+  .specificationContainer .spec {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 70px; }
+    .specificationContainer .spec img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px; }
+    .specificationContainer .spec .specheader {
+      width: 100%;
+      padding: 5px 8px;
+      background-color: black;
+      color: white;
+      font-size: 18px;
+      border-radius: 5px;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+      margin-bottom: 0px;
+      font-family: "SF UI Display"; }
+    .specificationContainer .spec p {
+      text-align: center;
+      margin-bottom: 5px;
+      background-color: #e9e9e9;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+      padding: 4px;
+      font-family: "SF UI Display"; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.testrideheader {
+  margin: 10px;
+  font-size: 40px;
+  font-weight: 500; }
+
+.testridecontainer {
+  width: 100%;
+  padding: 3%;
+  box-sizing: border-box;
+  display: flex; }
+  .testridecontainer form {
+    width: 70%;
+    display: flex;
+    padding: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between; }
+    .testridecontainer form .header {
+      width: 100%; }
+      .testridecontainer form .header h2 {
+        font-size: 35px; }
+      .testridecontainer form .header p {
+        margin: 0;
+        width: fit-content;
+        padding: 4px 5px;
+        border-radius: 3px;
+        margin-bottom: 10px;
+        background-color: #e9e9e9; }
+    .testridecontainer form label {
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      height: 100px;
+      justify-content: space-evenly; }
+      .testridecontainer form label input {
+        width: 100%; }
+      .testridecontainer form label select {
+        width: 100%; }
+    .testridecontainer form .submitbutton {
+      width: 100%; }
+  .testridecontainer .cardetails-container {
+    width: 30%;
+    padding: 10px;
+    background-color: #e9e9e9;
+    border-radius: 5px;
+    height: fit-content; }
+    .testridecontainer .cardetails-container h3 {
+      font-size: 24px;
+      width: 100%;
+      text-align: center;
+      margin: 10px; }
+    .testridecontainer .cardetails-container p {
+      font-size: 20px; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.testrideheader {
+  margin: 10px;
+  font-size: 30px;
+  font-weight: 500; }
+
+.testridcontainer {
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  height: 540px;
+  display: flex; }
+  .testridcontainer .sidebar {
+    width: 22%;
+    height: 100%;
+    background-color: #e9e9e9;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box; }
+    .testridcontainer .sidebar .options {
+      width: 100%;
+      height: 40px;
+      color: black;
+      font-size: 18px;
+      font-family: "SF UI Display";
+      text-align: center;
+      background-color: transparent;
+      cursor: pointer;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px; }
+    .testridcontainer .sidebar .options.active {
+      background-color: #2c3dbf;
+      color: white; }
+  .testridcontainer .content-display {
+    width: 74%;
+    height: 100%;
+    padding: 10px;
+    padding-top: 0;
+    overflow: scroll;
+    box-sizing: border-box;
+    overflow-x: hidden; }
+    .testridcontainer .content-display .testridedata {
+      width: 100%;
+      height: 100%;
+      display: none;
+      position: relative; }
+      .testridcontainer .content-display .testridedata table {
+        position: relative; }
+        .testridcontainer .content-display .testridedata table tr:nth-child(1) {
+          position: sticky;
+          top: 0; }
+      .testridcontainer .content-display .testridedata p {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 25px; }
+    .testridcontainer .content-display .testridedata.active {
+      display: block; }
+
+.active {
+  pointer-events: all; }
+
+.testrideinfo {
+  width: 100%;
+  padding: 3%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; }
+  .testrideinfo div {
+    width: 100%;
+    display: flex;
+    column-gap: 20px;
+    justify-content: flex-start;
+    flex-wrap: wrap; }
+    .testrideinfo div h2 {
+      width: 100%;
+      font-weight: 500;
+      font-size: 20px; }
+    .testrideinfo div p {
+      width: fit-content;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: #2c3dbf;
+      color: white;
+      padding-right: 0; }
+      .testrideinfo div p span {
+        background-color: #e9e9e9;
+        padding: 10px;
+        margin-left: 5px;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+        color: black; }
+      .testrideinfo div p a {
+        padding: 10px;
+        color: white;
+        padding-left: 0;
+        text-decoration: none; }
+  .testrideinfo .buttons {
+    width: 22%;
+    padding-right: 10px;
+    box-sizing: border-box;
+    padding-top: 10px; }
+    .testrideinfo .buttons button {
+      text-transform: capitalize;
+      height: fit-content;
+      height: 45px;
+      border: 0;
+      background-color: #2c3dbf;
+      border-radius: 5px;
+      font-size: 15px;
+      font-family: "SF UI Display";
+      color: #ffffff;
+      width: 100%;
+      margin-bottom: 10px; }
+    .testrideinfo .buttons .cancelbook {
+      height: fit-content;
+      display: block;
+      text-transform: capitalize;
+      background-color: red !important;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px;
+      box-sizing: border-box;
+      height: 45px;
+      border: 0;
+      background-color: #2c3dbf;
+      border-radius: 5px;
+      font-size: 15px;
+      font-family: "SF UI Display";
+      color: #ffffff;
+      width: 100%; }
+
+li a {
+  text-decoration: none;
+  color: black; }
+
+li, .dashboard-container .work-navigation li {
+  list-style: none; }
+
+.intro {
+  width: 95%;
+  height: 600px;
+  margin: auto;
+  border-radius: 15px;
+  background-image: url("../../Images/website/Landing image.svg");
+  background-position: center;
+  background-size: cover;
+  position: relative; }
+  .intro img {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px; }
+  .intro .disc {
+    position: absolute;
+    width: 100%;
+    top: 30%; }
+    .intro .disc h1 {
+      font-size: 100px;
+      color: white;
+      margin-bottom: 0; }
+    .intro .disc p {
+      font-size: 25px;
+      color: white;
+      width: 100%;
+      text-align: center; }
+
+.aboutcontent {
+  width: 100%;
+  padding: 5%;
+  box-sizing: border-box; }
+  .aboutcontent h2 {
+    font-size: 35px;
+    text-decoration: 3px underline #2c3dbf;
+    font-size: "Poppins";
+    font-weight: 600; }
+  .aboutcontent p {
+    font-size: 20px;
+    line-height: 1.2em; }
+
+.images {
+  width: 95%;
+  margin: auto; }
+  .images .firstsection {
+    width: 100%;
+    height: 550px;
+    display: flex; }
+    .images .firstsection img {
+      width: 65%;
+      border-radius: 10px;
+      height: 100%; }
+    .images .firstsection .minisection {
+      width: 48%;
+      height: 100%;
+      display: flex;
+      border-radius: 10px;
+      justify-content: flex-start;
+      align-items: flex-end;
+      flex-direction: column; }
+      .images .firstsection .minisection img {
+        width: 95%;
+        height: 50%; }
+  .images .secondsection {
+    width: 100%;
+    height: 480px;
+    display: flex; }
+    .images .secondsection img {
+      width: 49%;
+      border-radius: 10px;
+      height: 100%; }
+
+.qualityassurance {
+  width: 100%;
+  padding: 5%;
+  box-sizing: border-box;
+  margin: auto; }
+  .qualityassurance h2 {
+    font-size: 35px;
+    text-decoration: 3px underline #2c3dbf;
+    font-size: "Poppins";
+    font-weight: 600; }
+  .qualityassurance .qualitycontainer {
+    width: 100%;
+    display: flex; }
+    .qualityassurance .qualitycontainer img {
+      width: 30%; }
+    .qualityassurance .qualitycontainer .disc {
+      width: 69%; }
+      .qualityassurance .qualitycontainer .disc h4 {
+        font-size: 25px;
+        text-decoration: 3px underline #2c3dbf;
+        font-family: "Poppins";
+        font-weight: 600; }
+      .qualityassurance .qualitycontainer .disc p {
+        font-size: 20px;
+        line-height: 1.2em; }
+
+* {
+  box-sizing: border-box; }
+
+h3 {
+  font-size: 30px;
+  font-family: "Poppins";
+  color: black; }
+
+body {
+  background-color: white;
+  margin: 0; }
+
+h1 {
+  font-size: 50px;
+  font-family: "Poppins"; }
+
+h2 {
+  font-size: 100px;
+  font-family: "Poppins";
+  font-weight: 300;
+  margin: 0; }
+
+p {
+  font-family: "SF UI Display";
+  font-size: 15px; }
+
+input {
+  width: 350px;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 0;
+  background-color: #e9e9e9;
+  border-radius: 5px;
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-family: "SF UI Display"; }
+
+.big {
+  height: 45px;
+  border: 0;
+  background-color: #2c3dbf;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: "SF UI Display";
+  color: #ffffff;
+  width: 100px; }
+  .big--long {
+    height: 45px;
+    border: 0;
+    background-color: #2c3dbf;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: "SF UI Display";
+    color: #ffffff;
+    width: 350px; }
+  .big--med {
+    height: 45px;
+    border: 0;
+    background-color: #2c3dbf;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: "SF UI Display";
+    color: #ffffff;
+    width: 250px; }
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column; }
+  .container .login-image {
+    width: 300px; }
+
+.hint-container {
+  position: relative;
+  height: 20px;
+  display: inline;
+  align-items: center; }
+  .hint-container img {
+    width: 20px;
+    margin-left: 10px; }
+
+.hint-info {
+  width: 130px;
+  border-radius: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+  position: absolute;
+  right: -135px;
+  top: 0px;
+  background-color: #ffffff;
+  box-shadow: 2px 2px 5px black;
+  visibility: hidden; }
+  .hint-info p {
+    padding: 10px;
+    margin: 0 5px; }
+
+.select {
+  display: flex;
+  align-items: flex-end; }
+
+.hidden {
+  visibility: hidden; }
+
+.floating-message {
+  width: fit-content;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-45%) translateY(-50%);
+  padding: 10px 20px;
+  background-color: red;
+  border-radius: 5px; }
+
+.errormessage {
+  width: fit-content;
+  padding: 3px 5px;
+  background-color: red;
+  border-radius: 5px;
+  margin: auto; }
+
+.sellingpage {
+  width: 100%;
+  padding: 3%; }
+
+.uploaderprofile {
+  width: 100%;
+  border-radius: 5px;
+  height: 60px;
+  display: flex;
+  justify-content: flex-start;
+  column-gap: 20px;
+  padding: 10px;
+  align-items: center;
+  background-color: #e9e9e9; }
+  .uploaderprofile img {
+    width: 45px;
+    height: 45px; }
+  .uploaderprofile p {
+    font-size: 30px !important;
+    font-size: "Montserrat" !important;
+    margin: 0 !important; }
+
+.fheader {
+  width: 100%;
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+  margin: 10px 0; }
+
+#emiCalculatorForm {
+  width: 93%;
+  margin: 0px auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+  flex-wrap: wrap;
+  height: 550px;
+  justify-content: flex-end; }
+  #emiCalculatorForm div {
+    width: 49%; }
+    #emiCalculatorForm div label {
+      display: block;
+      width: 100%; }

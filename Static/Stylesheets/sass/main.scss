@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,200;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+// importing abstracts
+@import "abstracts/colors.scss", "abstracts/fonts.scss",
+  "abstracts/functions.scss", "abstracts/mixins.scss";
+
+// components
+@import "components/buttons.scss", "components/cards.scss",
+  "components/input.scss";
+
+// importing element styles / layout
+@import "layout/header", "layout/footer", "layout/navbar", "layout/form",
+  "layout/404.scss", "layout/empdashboard", "layout/admindashboard",
+  "layout/products", "layout/index", "layout/cardetails", "layout/testride",
+  "layout/mytestrides", "layout/about";
+// importing
+
+* {
+  box-sizing: border-box;
+}
+
+// Default interpolation
+%subheader {
+  font-size: $sub-header;
+  font-family: "Poppins";
+  color: black;
+}
+
+body {
+  background-color: $secondary-color;
+  margin: 0;
+  // user-select: none;
+}
+
+h3 {
+  @extend %subheader;
+}
+
+h1 {
+  font-size: $main-header;
+  font-family: $header-font;
+}
+
+h2 {
+  font-size: 100px;
+  font-family: $header-font;
+  font-weight: 300;
+  margin: 0;
+}
+
+p {
+  font-family: $paragraph-font;
+  font-size: $lengthy-paragraph;
+}
+
+input {
+  @include inputcontainer(0);
+}
+
+.big {
+  @include button("normal", "mini");
+  &--long {
+    @include button("normal", "long");
+  }
+  &--med {
+    @include button("normal", "medium");
+  }
+}
+
+.container {
+  @extend %containerwidth;
+  @include centerdiv();
+  .login-image {
+    width: 300px;
+  }
+}
+
+// Styling for the info tag present in the register
+.hint-container {
+  position: relative;
+  height: 20px;
+  display: inline;
+  align-items: center;
+  img {
+    width: 20px;
+    margin-left: 10px;
+  }
+}
+
+.hint-info {
+  width: 130px;
+  border-radius: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+  position: absolute;
+  right: -135px;
+  top: 0px;
+  background-color: $default-color;
+  box-shadow: 2px 2px 5px black;
+  visibility: hidden;
+  p {
+    padding: 10px;
+    margin: 0 5px;
+  }
+}
+
+.select {
+  display: flex;
+  align-items: flex-end;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.floating-message {
+  width: fit-content;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-45%) translateY(-50%);
+  padding: 10px 20px;
+  background-color: red;
+  border-radius: 5px;
+}
+
+.errormessage {
+  width: fit-content;
+  padding: 3px 5px;
+  background-color: red;
+  border-radius: 5px;
+  margin: auto;
+}
+
+.sellingpage {
+  width: 100%;
+  padding: 3%;
+}
+
+.uploaderprofile {
+  width: 100%;
+  border-radius: 5px;
+  height: 60px;
+  display: flex;
+  justify-content: flex-start;
+  column-gap: 20px;
+  padding: 10px;
+  align-items: center;
+  background-color: $mild;
+  img {
+    width: 45px;
+    height: 45px;
+  }
+  p {
+    font-size: 30px !important;
+    font-size: $default !important;
+    margin: 0 !important;
+  }
+}
+
+.fheader {
+  width: 100%;
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+  margin: 10px 0;
+}
+
+#emiCalculatorForm {
+  width: 93%;
+  margin: 0px auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+  flex-wrap: wrap;
+  height: 550px;
+  justify-content: flex-end;
+  div {
+    width: 49%;
+    label {
+      display: block;
+      width: 100%;
+    }
+  }
+}

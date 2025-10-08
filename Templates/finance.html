@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% extends 'index.html' %} {% block meta %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% endblock %} {% block title %}
+    <title>Emi Calculator for Pre-Owned Cars</title>
+    {% endblock %}
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+      
+      * {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      
+      .emi-result-container {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+      }
+      
+      .emi-display-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        max-width: 800px;
+        width: 100%;
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+      }
+      
+      .emi-display-card:hover {
+        transform: translateY(-8px);
+      }
+      
+      .emi-header h3 {
+        margin: 0 0 30px 0;
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: -0.5px;
+      }
+      
+      .emi-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+      
+      .emi-table th,
+      .emi-table td {
+        padding: 20px 24px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .emi-table th {
+        background: rgba(255, 255, 255, 0.15);
+        font-size: 24px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .emi-table td {
+        font-size: 26px;
+        font-weight: 500;
+      }
+      
+      .emi-table tr:last-child td {
+        border-bottom: none;
+      }
+      
+      .emi-highlight {
+        background: rgba(255, 255, 255, 0.2) !important;
+        font-size: 24px !important;
+        font-weight: 700 !important;
+      }
+      
+      .emi-highlight td {
+        font-size: 34px !important;
+        font-weight: 800 !important;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+      
+      .currency-large {
+        font-size: 42px;
+        font-weight: 900;
+        color: #FFD700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+      }
+      
+      .brand-footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 2px solid rgba(255, 255, 255, 0.3);
+      }
+      
+      .brand-text {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        color: #FFD700;
+      }
+      
+      @media (max-width: 768px) {
+        .emi-display-card {
+          margin: 0 10px;
+          padding: 25px;
+        }
+        
+        .emi-header h3 {
+          font-size: 24px;
+        }
+        
+        .emi-table th,
+        .emi-table td {
+          padding: 15px 16px;
+          font-size: 20px;
+        }
+        
+        .emi-highlight td {
+          font-size: 26px !important;
+        }
+        
+        .currency-large {
+          font-size: 32px;
+        }
+        
+        .brand-text {
+          font-size: 22px;
+          letter-spacing: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {% block container %}
+    <h2 class="fheader">Second-Hand Car EMI Calculator</h2>
+    <form id="emiCalculatorForm">
+      <div>
+        <label for="carPrice">Car Price (in INR):</label>
+        <input type="number" id="carPrice" required /><br /><br />
+      </div>
+      <div>
+        <label for="emiPeriod">EMI Period (in months):</label>
+        <input type="number" id="emiPeriod" required /><br /><br />
+      </div>
+      <div>
+        <label for="downPayment">Down Payment (in INR):</label>
+        <input type="number" id="downPayment" required /><br /><br />
+      </div>
+      <div>
+        <label for="interestRate">Interest Rate:</label>
+        <select id="interestRate">
+          <option value="12">12% (1 year or less)</option>
+          <option value="16">16% (up to 3 years)</option>
+          <option value="20">20% (more than 3 years)</option></select
+        ><br /><br />
+      </div>
+      <div>
+        <input type="submit" value="Calculate EMI" />
+      </div>
+    </form>
+
+    <div id="emiResult" class="emi-result-container"></div>
+
+    <script src="app.js"></script>
+
+    {% endblock %} {% block customscript %}
+    <script>
+      document
+        .getElementById("emiCalculatorForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          // Get input values
+          const carPrice = parseFloat(
+            document.getElementById("carPrice").value,
+          );
+          const emiPeriod = parseInt(
+            document.getElementById("emiPeriod").value,
+          );
+          const downPayment = parseFloat(
+            document.getElementById("downPayment").value,
+          );
+          const selectedInterestRate = parseFloat(
+            document.getElementById("interestRate").value,
+          );
+
+          // Calculate the principal amount (car price - down payment)
+          const principal = carPrice - downPayment;
+
+          // Convert interest rate to monthly
+          const monthlyInterestRate = selectedInterestRate / 12 / 100;
+
+          // Calculate EMI
+          const emi = calculateEmi(principal, monthlyInterestRate, emiPeriod);
+
+          // Format numbers with Indian numbering system
+          const formatIndianCurrency = (amount) => {
+            return new Intl.NumberFormat('en-IN', {
+              style: 'currency',
+              currency: 'INR',
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 0
+            }).format(amount);
+          };
+
+          // Get selected interest rate text for display
+          const interestRateSelect = document.getElementById("interestRate");
+          const selectedOption = interestRateSelect.options[interestRateSelect.selectedIndex];
+          const interestRateText = selectedOption.text;
+
+          // Display the result with table formatting
+          document.getElementById("emiResult").innerHTML = `
+            <div class="emi-display-card">
+              <div class="emi-header">
+                <h3>💰 EMI Calculation Result</h3>
+              </div>
+              <table class="emi-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Interest Rate</td>
+                    <td>${interestRateText}</td>
+                  </tr>
+                  <tr>
+                    <td>Loan Amount</td>
+                    <td>${formatIndianCurrency(principal)}</td>
+                  </tr>
+                  <tr class="emi-highlight">
+                    <td>Monthly EMI</td>
+                    <td><span class="currency-large">${formatIndianCurrency(emi)}</span></td>
+                  </tr>
+                  <tr>
+                    <td>Total Amount Payable</td>
+                    <td>${formatIndianCurrency(emi * emiPeriod)}</td>
+                  </tr>
+                  <tr>
+                    <td>Total Interest</td>
+                    <td>${formatIndianCurrency((emi * emiPeriod) - principal)}</td>
+                  </tr>
+                  <tr>
+                    <td>Loan Period</td>
+                    <td>${emiPeriod} months</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="brand-footer">
+                <p class="brand-text">Mr.Motor</p>
+              </div>
+            </div>
+          `;
+        });
+
+      function calculateEmi(principal, monthlyInterestRate, emiPeriod) {
+        const numerator =
+          principal *
+          monthlyInterestRate *
+          Math.pow(1 + monthlyInterestRate, emiPeriod);
+        const denominator = Math.pow(1 + monthlyInterestRate, emiPeriod) - 1;
+        const emi = numerator / denominator;
+        return emi;
+      }
+    </script>
+    {% endblock %}
+  </body>
+</html>

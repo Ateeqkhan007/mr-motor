@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% extends 'admindashboard.html' %}
+  {% block title %}
+  <title class="title" id="bookedtestride"></title>
+  {% endblock %}
+</head>
+
+<body>
+
+  {% block container %}
+  <div class="dashboard">
+    <div class="testrides">
+        <table>
+            <tr>
+            <th class="countrides">Test Ride No.</th>
+                        <th>Car Details</th>
+                        <th>Driverslicence</th>
+                        <th>Test Ride Date</th>
+                        <th>Details</th>
+                    </tr>
+                    {% if testrides %}
+                    {% for i in testrides %}
+                    <tr>
+                      <td>{{ i[11] }}</td>
+                      <td><a href="{{ 'products/%s' %i[1] }}">Details</a></td>
+                      <td>{{ i[8] }}</td>
+                      <td>{{ i[10] }}</td>
+                      <td><a href="{{ '/testride/%s' %i[0]}}">Details</a></td>
+                    </tr>
+                    {% endfor %}
+        </table>
+        {% else %}
+                    <p class="emptymessage">No Records Found 😴</p>
+                    {% endif %}
+    </div>
+    </div>
+  {% endblock %}
+  {% block Script %}
+  <script src="{{url_for('static', filename='scripts/caruploading.js')}}"></script>
+  {% endblock %}
+</body>
+
+</html>

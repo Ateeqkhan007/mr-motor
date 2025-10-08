@@ -1,0 +1,178 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/functions.scss", "../abstracts/mixins.scss";
+
+@import "../components/buttons.scss";
+
+h1 {
+  font-family: $header-font;
+  text-align: center;
+  margin: 10px;
+  font-size: 20px;
+}
+
+.main-container {
+  width: 75%;
+  padding: 10px;
+  padding-top: 0;
+  box-sizing: border-box;
+  height: 600px;
+  overflow: scroll;
+  overflow-x: hidden;
+  .cars {
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    column-gap: 40px;
+    padding-top: 0px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border-radius: 5px;
+    .card {
+      width: 320px;
+      background-color: $mild;
+      border-radius: 15px;
+      border: 0.5px solid $mild;
+      // box-shadow: 1px 1px 3px black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px;
+      margin-bottom: 25px;
+      .imgcontainer {
+        height: 200px;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+          // border-radius: 5px;
+          border-radius: 15px;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .aboutcars {
+        padding: 10px;
+        padding-top: 0px;
+        h6 {
+          font-size: 22px;
+          font-family: $header-font;
+          font-weight: 600;
+          text-align: center;
+          margin: 5px;
+        }
+        p {
+          width: fit-content;
+          padding: 2px 5px;
+          margin: 10px auto;
+          background-color: $mild;
+          border-radius: 3px;
+          font-family: $default;
+        }
+        .idname {
+          padding: 5px;
+          border-radius: 5px;
+          background-color: black;
+          color: white;
+        }
+        a {
+          @include button("normal", 100%);
+          margin-top: 10px;
+          display: block;
+          width: 100%;
+          height: fit-content;
+          padding: 10px;
+          @include baldlistsanchors();
+          font-weight: 500;
+          color: $default-color;
+          text-align: center;
+          text-transform: capitalize;
+        }
+        .characteristics {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          div {
+            width: 24%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            img {
+              width: 70%;
+              padding: 10px;
+              border-radius: 10px;
+              background-color: $plight-bg;
+            }
+            p {
+              font-size: $lengthy-paragraph - 3;
+              margin: 0;
+              font-family: $paragraph-font;
+              margin-top: 5px;
+              color: black;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.main-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carcontainer {
+  width: 100%;
+  padding: 10px 2%;
+  box-sizing: border-box;
+  display: flex;
+  .filter {
+    width: 22%;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: $mild;
+    h2 {
+      font-size: 25px;
+      width: 100%;
+      text-align: center;
+      font-weight: 500;
+    }
+    p {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+    #output,
+    #yearoutput {
+      text-align: center;
+      width: fit-content;
+      padding: 2px 8px;
+      background-color: transparent;
+      border-radius: 3px;
+      margin: 0 auto;
+      color: white;
+      background-color: $primary-color;
+    }
+    form {
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: transparent;
+    }
+    input {
+      width: 100%;
+      padding: 0;
+    }
+    select {
+      width: 100%;
+      background-color: $default-color;
+      border: 0;
+    }
+  }
+}

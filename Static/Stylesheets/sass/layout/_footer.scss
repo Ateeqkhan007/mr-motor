@@ -1,0 +1,81 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+@mixin footerAnchor {
+  color: white;
+  text-decoration: none;
+  margin-bottom: 5px;
+}
+
+footer {
+  margin: 0%;
+  margin-top: 30px;
+  padding: 1.5% 5%;
+  box-sizing: border-box;
+  background-color: $primary-color;
+  display: flex;
+  height: fit-content;
+  justify-content: space-between;
+  div {
+    width: 29%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .logosocials {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    h2 {
+      font-size: $lengthy-paragraph + 15;
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .socials {
+      width: fit-content;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: $mild;
+      display: flex;
+      flex-direction: row;
+      column-gap: 20px;
+      img {
+        width: 35px;
+      }
+    }
+  }
+  .Instant-link {
+    a {
+      @include footerAnchor();
+    }
+  }
+  .contacts {
+    label {
+      color: white;
+      font-size: $lengthy-paragraph;
+      input {
+        margin-top: 10px;
+        margin-bottom: 5px;
+        width: 80%;
+      }
+    }
+    .entries {
+      width: 80%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      a {
+        width: 49%;
+        padding: 10px 5px;
+        text-align: center;
+        border-radius: 5px;
+        background-color: #e9e9e980;
+        @include footerAnchor();
+        color: black;
+      }
+    }
+  }
+}

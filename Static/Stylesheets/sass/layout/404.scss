@@ -1,0 +1,26 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss";
+
+.errorcontainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 30px;
+  box-sizing: border-box;
+  img {
+    width: 40%;
+  }
+  .errorheader {
+    font-size: 50px;
+    font-family: $default;
+    color: $primary-color;
+    margin: 10px;
+  }
+  p {
+    font-size: $lengthy-paragraph + 15px;
+    margin: 0;
+    margin-top: 10px;
+  }
+}

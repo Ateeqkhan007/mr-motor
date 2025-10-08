@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder Creation
+    </title>
+</head>
+<body>
+    <form action="foldercreation" method="post" enctype="multipart/form-data">
+        <label for="Cars">Cars</label>
+        <input type="file" name="Cars" id="Cars" multiple>
+    <input type="submit" value="Submit">
+</form>
+
+{% if filename %}
+
+{{ filename }}
+{% endif %}
+</body>
+</html>

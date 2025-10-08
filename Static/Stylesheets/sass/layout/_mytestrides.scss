@@ -1,0 +1,167 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+.testrideheader {
+  margin: 10px;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.testridcontainer {
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  height: 540px;
+  display: flex;
+  .sidebar {
+    width: 22%;
+    height: 100%;
+    background-color: $mild;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    .options {
+      width: 100%;
+      height: 40px;
+      color: black;
+      font-size: $lengthy-paragraph + 3;
+      font-family: $paragraph-font;
+      text-align: center;
+      background-color: transparent;
+      cursor: pointer;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .options.active {
+      background-color: $primary-color;
+      color: white;
+    }
+  }
+  .content-display {
+    width: 74%;
+    height: 100%;
+    padding: 10px;
+    padding-top: 0;
+    overflow: scroll;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    .testridedata {
+      width: 100%;
+      height: 100%;
+      display: none;
+      position: relative;
+      table {
+        position: relative;
+        tr:nth-child(1) {
+          position: sticky;
+          top: 0;
+        }
+      }
+      p {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 25px;
+      }
+    }
+    .testridedata.active {
+      display: block;
+    }
+  }
+}
+
+.active {
+  pointer-events: all;
+}
+
+@mixin paragraphlengthandspan($color) {
+  p {
+    font-size: $lengthy-paragraph + 6;
+    color: $color;
+    span {
+      display: block;
+      font-size: $lengthy-paragraph + 2;
+    }
+  }
+}
+
+@mixin commonContainer($width, $background, $color) {
+  width: $width;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: $background;
+  border-radius: 5px;
+  @include paragraphlengthandspan($color);
+}
+
+.testrideinfo {
+  width: 100%;
+  padding: 3%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  div {
+    width: 100%;
+    display: flex;
+    column-gap: 20px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    h2 {
+      width: 100%;
+      font-weight: 500;
+      font-size: $lengthy-paragraph + 5;
+    }
+    p {
+      width: fit-content;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: $primary-color;
+      color: white;
+      padding-right: 0;
+      span {
+        background-color: $mild;
+        padding: 10px;
+        margin-left: 5px;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+        color: black;
+      }
+      a {
+        padding: 10px;
+        color: white;
+        padding-left: 0;
+        text-decoration: none;
+      }
+    }
+  }
+  .buttons {
+    width: 22%;
+    padding-right: 10px;
+    box-sizing: border-box;
+    padding-top: 10px;
+    button {
+      text-transform: capitalize;
+      height: fit-content;
+      @include button("normal", 100%);
+      margin-bottom: 10px;
+    }
+    .cancelbook {
+      height: fit-content;
+      display: block;
+      text-transform: capitalize;
+      background-color: red !important;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px;
+      box-sizing: border-box;
+      @include button("normal", 100%);
+    }
+  }
+}

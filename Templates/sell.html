@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% extends 'index.html' %} {% block meta%}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% endblock %} {% block title %}
+    <title>Sell Cars</title>
+    {% endblock %}
+  </head>
+  <body>
+    {% block container %}
+    <div class="sellingpage">
+      {% if message %}
+      <p class="floating-message">{{ message }}</p>
+      {% else %} {% endif %}
+      <form
+        class="adminpaneforms"
+        action="/sellcars"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <div class="wrapped">
+          <label for="file"
+            >Upload Car Image Here
+            <input
+              required
+              type="file"
+              name="Cars"
+              id="file"
+              accept="image/jpeg, image/png, image/svg, image/jpg"
+              multiple
+          /></label>
+          <label for=""
+            >Select Brand
+            <select required name="brandname" id="brandname">
+              <option value="default">Select</option>
+            </select>
+          </label>
+          <label for=""
+            >Car Model Name <input required type="text" name="carname" id=""
+          /></label>
+          <p>Specification</p>
+          <label for="color"
+            >Color<input required type="text" name="color"
+          /></label>
+          <label for="cartype"
+            >Type
+            <select required name="cartype" id="cartype">
+              <option value="default">Select</option>
+            </select></label
+          >
+          <label for="tank_capacity"
+            >Tank Capacity<input required type="text" name="tank_capacity"
+          /></label>
+          <label for="km_driven"
+            >Km Driven<input required type="text" name="kmDriven"
+          /></label>
+          <label for="seats"
+            >Seats<select required name="seats">
+              <option value="2">2</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+            </select>
+          </label>
+          <label for="drive_type"
+            >Drive
+            <select required name="drive_type">
+              <option value="RWD">RWD</option>
+              <option value="FWD">FWD</option>
+              <option value="4WD">4WD</option>
+              <option value="AWD">AWD</option>
+            </select>
+          </label>
+          <label for="doors"
+            >Doors<select required name="doors">
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="7">7</option>
+            </select>
+          </label>
+
+          <label for="modelyear"
+            >Manufactured Year
+            <select required name="modelyear" id="manufacturingyear"></select
+          ></label>
+          <label for="price"
+            >Price<input required type="price" name="price"
+          /></label>
+          <p>Engine Details</p>
+          <label for="cc"
+            >Cubic Capacity<input required type="text" name="cc"
+          /></label>
+          <label for="cylinders"
+            >Cylinder Count<input required type="text" name="cylinders"
+          /></label>
+          <label for="engine-model"
+            >Engine Model<input required type="text" name="engine-model"
+          /></label>
+          <label for="fuel"
+            >Fuel Type<input required type="text" name="fuel"
+          /></label>
+          <label for="mileage"
+            >Mileage<input required type="text" name="mileage"
+          /></label>
+          <label for="transmission"
+            >Transmission<select required name="transmission" id="">
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+              <option value="CVT">
+                CVT (Continuous Variable Transmission)
+              </option>
+            </select></label
+          >
+          <p>Documentation</p>
+          <label for="registration"
+            >Register State<select
+              required
+              name="registration"
+              id="state"
+            ></select>
+          </label>
+          <label for="Registrationyear"
+            >Registration Year<select
+              required
+              name="registrationyear"
+              id="registerationyear"
+            ></select>
+          </label>
+        </div>
+        <!-- <p class="timestamp" id="timestamp" style="display: none"></p> -->
+        <input required type="hidden" name="timestamp" id="timestamp" />
+        {{ form.csrf_token}}
+        <div class="submitbutton">
+          <input required type="submit" value="Upload" />
+        </div>
+      </form>
+    </div>
+    {% endblock %} {% block customscript %}
+    <script src="{{url_for('static', filename='scripts/caruploading.js')}}"></script>
+    {% endblock %}
+  </body>
+</html>

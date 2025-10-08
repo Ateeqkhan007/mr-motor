@@ -1,0 +1,187 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+.emp-profile {
+  width: 95%;
+  margin: 10px auto;
+  background-color: $primary-color;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  display: flex;
+}
+
+.outer-image-container {
+  width: 30%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .emp-img {
+    background-color: white;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+    }
+  }
+}
+
+.emp-details {
+  padding: 10px;
+  width: 70%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  .emp-detail-pack {
+    width: 45%;
+    h3 {
+      margin: 10px auto;
+      font-size: 25px;
+      color: white;
+    }
+    p {
+      font-size: 18px;
+      color: white;
+    }
+  }
+}
+
+.emp-detail-pack:nth-child(5) {
+  width: 94%;
+  button {
+    width: 200px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    font-family: Montserrat;
+    font-weight: 600;
+    border-radius: 5px;
+    border: 0px;
+    cursor: pointer;
+  }
+}
+
+.work-table {
+}
+
+.btn-medium {
+  @include button("normal", "medium");
+  background-color: $default-color;
+  color: black;
+  @include centerdiv();
+  @include baldlistsanchors();
+}
+
+table {
+  width: 100%;
+  box-sizing: border-box;
+  border-spacing: 10px;
+  tr {
+    // padding: 5px;
+    th {
+      background-color: $primary-color;
+      padding: 10px;
+      border-radius: 5px;
+      color: white;
+      font-family: $header-font;
+      font-weight: 600;
+    }
+    td{
+      padding: 10px;
+      box-sizing: border-box;
+      background-color: $mild;
+      border-radius: 5px;
+      font-family: $paragraph-font;
+    }
+  }
+}
+
+.task{
+
+}
+
+.dashboard-container {
+  width: 95%;
+  height: 300px;
+  margin: 20px auto;
+  column-gap: 2%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  .work-navigation {
+    width: 20%;
+    border: 1px solid $mild;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    li {
+      @extend %baldlists;
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      background-color: $primary-color;
+      color: white;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border-radius: 5px;
+      font-family: $paragraph-font;
+      cursor: pointer;
+    }
+  }
+  .task {
+    display: block;
+    width: 78%;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    height: 100%;
+    overflow: scroll;
+    overflow-x: hidden;
+    position: relative;
+    h3 {
+      font-weight: 500;
+      font-size: 25px;
+      top: 10px;
+      width: 95%;
+      margin-left: 10px;
+      background-color: white;
+    }
+  }
+}
+
+.disable{
+  display: none !important;
+}
+
+.task::-webkit-scrollbar{
+  width: 10px;
+  border-radius: 5px;
+  background-color: $mild;
+}
+
+.task::-webkit-scrollbar-thumb{
+  width: 9px;
+  border-radius: 5px;
+  background-color: $primary-color;
+}
+
+td{
+  form{
+    padding: 0px;
+    background-color: transparent;
+    button{
+     border: 0px;
+     background-color: transparent;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+    }
+  }
+}

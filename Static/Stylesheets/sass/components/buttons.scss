@@ -1,0 +1,43 @@
+// basic structure
+
+@mixin button($kindof, $size) {
+  @if $kindof == "normal" {
+    height: 45px;
+    border: 0;
+    background-color: $primary-color;
+    border-radius: 5px;
+    font-size: $lengthy-paragraph;
+    font-family: $paragraph-font;
+    color: $default-color;
+    @if $size == "long" {
+      width: 350px;
+    } @else if $size == "medium" {
+      width: 250px;
+    } @else if $size == "mini" {
+      width: 100px;
+    } @else {
+      width: $size;
+    }
+  } @else if $kindof == "navbar" {
+    height: 45px;
+    width: 100px;
+    border-radius: 25%;
+    border: 0;
+    color: $default;
+    background-color: $button-color;
+    text-align: center;
+    font-family: $paragraph-font;
+    font-size: 18px;
+  }
+}
+
+@mixin input-to-button() {
+  background-color: $primary-color;
+  color: white;
+  font-weight: 500;
+  margin-top: 15px;
+  letter-spacing: 1.5px;
+  font-size: $lengthy-paragraph + 2;
+  font-family: $paragraph-font;
+  cursor: pointer;
+}

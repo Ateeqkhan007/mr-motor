@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    <title>Employee Dashboard</title>
+  </head>
+  <body>
+    <div class="emp-profile">
+      <div class="outer-image-container">
+        <div class="emp-img">
+          <img
+            src="{{url_for('static', filename='Images/website/emp-profile.svg')}}"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="emp-details">
+        <div class="emp-detail-pack">
+          <h3>Employee Name</h3>
+          <p>{{ res[0] }}</p>
+        </div>
+        <div class="emp-detail-pack">
+          <h3>Employee Id</h3>
+          <p>{{ res[1] }}</p>
+        </div>
+        <div class="emp-detail-pack">
+          <h3>Employee Email</h3>
+          <p>{{ res[4] }}</p>
+        </div>
+        <div class="emp-detail-pack">
+          <h3>Employee Phone</h3>
+          <p>{{ res[2] }}</p>
+        </div>
+        <div class="emp-detail-pack">
+          <a href="/emplogout" class="btn-medium">Logout</a>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-container">
+      <div class="work-navigation">
+        <li id="taskbutton" class="taskbutton">Task Allot</li>
+        <li id="taskbutton" class="taskbutton">Task Complete</li>
+      </div>
+      <div class="task task-allot" id="tasks">
+        <h3>Task Alloted</h3>
+        <table>
+          <tr>
+            <th>Task Id</th>
+            <th>Task Name</th>
+            <th>Task Details</th>
+            <th>Date of Allotment</th>
+            <th>Status</th>
+          </tr>
+          {% for i in workalloted %}
+          {% if i[4] %}
+          <tr>
+            <td>{{ i[0] }}</td>
+            <td>{{ i[1] }}</td>
+            <td>{{ i[2] }}</td>
+            <td>{{ i[6] }}</td>
+            {% if i[4] %}
+            <td>
+              <form action="/employeedashboard" method="Post">
+                <input type="hidden" name="checkbox1" value="True" id="checkbox1" >
+                <input type="hidden" name="task" value="{{ i[0] }}" id="task">
+                <input type="hidden" name="testride" value="{{ i[7] }}" id="testride">
+                <button type="submit" id="reload"><img id='checkimg'  width='25px' src="{{url_for('static', filename='Images/website/circled.svg')}}" alt=""></button>
+              </button></form></td>
+              {% else %}
+              <td>  
+                <form action="/employeedashboard" method="Post">
+                  <input type="hidden" name="checkbox1" value="False" id="checkbox1" >
+                  <input type="hidden" name="task" value="{{ i[0] }}" id="task">
+                  <input type="hidden" name="testride" value="{{ i[7] }}" id="testride">
+            <button type="submit" name="checkbox" value="False"><img value="False" id='checkimg' width='25px' src="{{url_for('static', filename='Images/website/circled.svg')}}" alt=""></button></form></td>
+            {% endif %}
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </table>
+      </div>
+      <div class="task task-done disable" id="tasks">
+        <h3>Task Done</h3>
+        <table>
+          <tr>
+            <th>Task Id</th>
+            <th>Task Name</th>
+            <th>Task Details</th>
+            <th>Status</th>
+          </tr>
+          {% for i in workalloted %}
+          {% if i[4] %}
+          {% else %}
+          <tr>
+            <td>{{ i[0] }}</td>
+            <td>{{ i[1] }}</td>
+            <td>{{ i[2] }}</td>
+            {% if i[4] %}
+            <td>
+              <form action="/employeedashboard" method="Post">
+                <input type="hidden" name="checkbox1" value="True" id="checkbox1" >
+                <input type="hidden" name="task" value="{{ i[0] }}" id="task">
+                <input type="hidden" name="testride" value="{{ i[7] }}" id="testride">
+                <button type="submit" id="reload"><img id='checkimg'  width='25px' src="{{url_for('static', filename='Images/website/circled.svg')}}" alt=""></button>
+              </button></form></td>
+              {% else %}
+              <td>
+                <form action="/employeedashboard" method="Post">
+                  <input type="hidden" name="checkbox1" value="False" id="checkbox1" >
+                  <input type="hidden" name="task" value="{{ i[0] }}" id="task">
+                  <input type="hidden" name="testride" value="{{ i[7] }}" id="testride">
+            <button type="submit" name="checkbox" value="False"><img value="False" id='checkimg' width='25px' src="{{url_for('static', filename='Images/website/checkmark.svg')}}" alt=""></button></form></td>
+            {% endif %}
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+    <script>
+      let task = document.querySelectorAll('.task');
+      let taskbutton = document.querySelectorAll('.taskbutton');
+      
+      for(let i = 0;i < taskbutton.length; i++){
+        taskbutton[i].addEventListener('click', function(){
+          // console.log(taskbutton[i]);
+          // if (task.classList === 'disable'){
+            // task[i].classList.add('disable');
+          // }else{
+            for(let j = 0;j < taskbutton.length;j++){
+              task[j].classList.add('disable');
+            }            // task[i].classList.toggle('disable');
+          // }
+          task[i].classList.remove('disable');
+        });
+      }
+    </script>
+  </body>
+</html>

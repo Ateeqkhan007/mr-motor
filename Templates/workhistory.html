@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% extends 'admindashboard.html' %}
+    
+    {% block meta %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% endblock %}
+    {% block title %}
+    <title id="workhistory">Work History</title>
+    {% endblock %}
+</head>
+<body>
+    {% block container %}
+    <div class="dashboard">
+        <div class="workcontainer">
+            <table>
+                <tr>
+                    <th>Work No</th>
+                    <th>Work Type</th>
+                    <th>Employee Id</th>
+                    <th>Allotment Date</th>
+                    <th>Test Ride id</th>
+                </tr>
+                {% for i in work %}
+                {% if i[4] %}
+                {% else %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[2] }}</td>
+                    <td>{{ i[6] }}</td>
+                    {% if i[7] %}
+                    <td>{{ i[7] }}</td>
+                    {% else %}
+                    <td>N/A</td>
+                    {% endif %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    {% endblock %}
+    {% block script %}
+    {% endblock %}
+</body>
+</html>

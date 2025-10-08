@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% extends 'index.html' %}
+<head>
+    {% block meta %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% endblock %}
+
+
+    {% block title %}
+    <title>My Test Ride</title>
+    {% endblock %}
+</head>
+<body>
+    {% block container %}
+    <h1 class="testrideheader">
+        Test Ride Details
+    </h1>
+    <div class="testridcontainer">
+        <div class="sidebar">
+            <li class="options active" id="activeTestRide">TestRide</li>
+            <li class="options" id="history">History</li>
+        </div>
+        <div class="content-display">
+            <div class="testridedata active" id="activeTestRide">
+                <table>
+                    <tr>
+                        <th class="countrides">Test Ride No.</th>
+                        <th>Car Name</th>
+                        <th>Driverslicence</th>
+                        <th>Test Ride Date</th>
+                        <th>Details</th>
+                        <th>Cancel</th>
+                    </tr>
+                    {% if activetestrides %}
+                    <div id="carNamesRetrival" style="display: none">
+                        {% for j in car %}
+                        <p id="carname">{{ j[0][0] }}</p>
+                        {% endfor %}
+                    </div>
+                    {% for i in activetestrides %}
+                    {% if i[2] %}
+                    <tr>
+                        <td class="countdis">{{ i[0] }}</td>
+                        <td id="carnamedis"></td>
+                        <td>{{ i[9] }}</td>
+                        <td>{{ i[11] }}</td>
+                        <td><a href="{{ 'testride/%s' %i[0] }}">Learn More &#8599;</a></td>
+                        <td><a href="{{ 'testride/canceltestride/%s' %i[0] }}" style="width: fit-content; color: white; background-color: red; padding: 3px 5px; border-radius: 3px">Cancel</a></td>
+                    </tr>
+                {% endif %}
+                {% endfor %}
+                {% else %}
+                <p class="norecord">No Record Found 😰</p>
+                {% endif %}
+            </table>
+            </div>
+            <div class="testridedata" id="pastTestRides">
+                <table>
+                    <tr>
+                        <th>Test Ride No.</th>
+                        <th>Car Name</th>
+                        <th>Drivers License No</th>
+                        <th>Test Ride Date</th>
+                        <th>Details</th>
+                    </tr>
+                    {% if testrides %}
+                    {% for i in testrides %}
+                    <tr>
+                    <td>{{ i[11] }}</td>
+                    <td><a href="{{ 'products/%s' %i[1]}}">More Details</a></td>
+                    <td>{{ i[8] }}</td>
+                    <td>{{ i[10] }}</td>
+                    <td><a href="{{ 'testride/%s' %i[11] }}">Car Details</a></td>
+                </tr>0
+                    {% endfor %}
+                    {% else %}
+                    <p class="norecord">No Record Found 😰</p>
+                    {% endif %}
+                </table>
+            </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+    {% block customscript %}
+    <script src="{{url_for('static', filename='scripts/mytestrides.js')}}"></script>
+    {% endblock %}
+</body>
+</html>

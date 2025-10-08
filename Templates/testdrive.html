@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  {% extends 'index.html' %}
+  <head>
+    {% block meta %}
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% endblock %} {% block title %}
+    <title>Book a Test Ride</title>
+    {% endblock %}
+  </head>
+  <body>
+    {% block container %}
+    <p itemref=""></p>
+    <p class="errormessage" id="Errormessage"></p>
+    {% for i in cardetails %}
+    <h1 class="testrideheader">Book a Test Ride</h1>
+    <div class="testridecontainer">
+      <form
+        action="{{ '/booktestdrive/%s' %i[0] }}"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <div class="header">
+          <h2>Address</h2>
+          <p>Fill in the Details</p>
+        </div>
+        <input type="hidden" name="presentdate" value="" id="currentDate" />
+        <label for="doorno"
+          >Phone No<input
+            required
+            type="text"
+            minlength="10"
+            maxlength="10"
+            required
+            name="phoneNo"
+            placeholder="1231231231"
+        /></label>
+        <label for="doorno"
+          >Door No<input
+            required
+            type="text"
+            name="doorNo"
+            placeholder="Ex: #36/56 OR Door No.34"
+        /></label>
+        <label for="street"
+          >Street Address<input
+            required
+            type="text"
+            name="street"
+            placeholder=""
+        /></label>
+        <label for="locality"
+          >Locality/Area<input
+            required
+            type="text"
+            name="locality"
+            placeholder="Ex: Jayanagar"
+        /></label>
+        <label for="city"
+          >City<input
+            required
+            type="text"
+            name="city"
+            placeholder="Ex: Bengaluru"
+        /></label>
+        <label for="states"
+          >States
+          <select name="state" id="state">
+            <option value="">Select</option>
+            <option value="Karnataka">Karnataka</option>
+          </select>
+        </label>
+        <label for="driverslicence"
+          >Driver's License<input
+            type="text"
+            max="16"
+            name="driversLicense"
+            id="driverslicense"
+        /></label>
+        <label for="driverslicence"
+          >Driver's License<input
+            type="file"
+            name="DLimage"
+            id="driverslicense"
+            required
+        /></label>
+        <label for="DateOfTestRide"
+          >Date of Testride<input
+            required
+            type="date"
+            name="bookingdate"
+            id="DateofTestRide"
+        /></label>
+        <div class="submitbutton">
+          <input type="submit" value="Book a Test Ride" />
+        </div>
+      </form>
+      <div class="cardetails-container">
+        <h3>Car Details</h3>
+        <p>Model: {{ i[15] }}</p>
+        <p>Color: {{ i[11] }}</p>
+        <p>Registered State: {{ i[22] }}</p>
+
+        {% endfor %}
+      </div>
+    </div>
+    {% endblock %} {% block customscript %}
+    <script src="{{url_for('static', filename='scripts/testride.js')}}"></script>
+    {% endblock %}
+  </body>
+</html>

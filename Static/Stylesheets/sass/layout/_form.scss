@@ -1,0 +1,72 @@
+@import "../components/input.scss", "../components/buttons.scss",
+  "../abstracts/mixins.scss";
+
+%containerwidth {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  @include centerdiv();
+  position: relative;
+}
+
+%centerform {
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: fit-content;
+  background-color: $default-color;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+form {
+  @extend %centerform;
+}
+
+label {
+  @include label();
+}
+
+select {
+  @include inputcontainer(0);
+}
+
+input[type="submit"] {
+  @include input-to-button();
+}
+
+a {
+  font-family: $paragraph-font;
+  font-size: $lengthy-paragraph;
+}
+
+.form-logo {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 100px;
+}
+
+.login-header {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.admin-header {
+  font-size: 35px;
+  font-weight: 600;
+}
+
+.admin-image {
+  width: 300px;
+}
+
+.emp-image {
+  width: 300px;
+}
+
+.error-message {
+  @include message("error");
+}

@@ -1,0 +1,40 @@
+# Core Flask Dependencies
+Flask
+Jinja2
+Werkzeug
+click
+itsdangerous
+MarkupSafe
+
+# Database Dependencies
+Flask-SQLAlchemy
+Flask-MySQLdb
+mysql-connector-python
+SQLAlchemy
+
+# Form Handling
+Flask-WTF
+WTForms
+
+# Authentication & Security
+passlib
+password-strength
+
+# Email & Communications
+Flask-Mail
+sendgrid
+twilio
+
+# PDF Generation
+pdfkit
+
+# CORS Support
+Flask-CORS
+
+# System Dependencies
+colorama
+typing-extensions
+tzdata
+
+# Additional Utilities
+greenlet

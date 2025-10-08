@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  {% extends 'index.html' %}
+  <head>
+    {% block meta %} {% endblock %}
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block title %}
+    <title>Test Ride Details</title>
+    {% endblock %}
+  </head>
+  <body>
+    {% block container %}
+    <h1>Test Ride Details</h1>
+    {% if testridedetails %}
+    <div class="testrideinfo" id="printSection">
+      <div class="testridedetails">
+        <p>Test Ride No<span>{{ testridedetails[0] }}</span></p>
+        <p>
+          Address
+          <span
+            >{{ testridedetails[4] }}, {{ testridedetails[5] }}, {{
+            testridedetails[6] }}, {{ testridedetails[7] }}, {{
+            testridedetails[8] }}</span
+          >
+        </p>
+        <p>Driver's License <span>{{ testridedetails[9] }}</span></p>
+        <p>Booking Date <span>{{ testridedetails[10] }}</span></p>
+        <p>Test Ride Date <span>{{ testridedetails[11] }}</span></p>
+      </div>
+      {% endif %} {% if user %}
+      <div class="userdetails">
+        <h2>User Details</h2>
+        <p>UserName <span>{{ user[1] }}</span></p>
+        <p>Email <span>{{ user[2] }}</span></p>
+      </div>
+      {% endif %} {% if cardetails %}
+      <div class="cardetails">
+        <h2>Car Details</h2>
+        <p>Car Name <span>{{ cardetails[15] }}</span></p>
+        <p>Brand <span>{{ cardetails[1] }}</span></p>
+        <p>Registered State <span>{{ cardetails[24] }}</span></p>
+        <p>Color <span>{{ cardetails[11] }}</span></p>
+        <p><a href="{{ '/products/%s' %cardetails[0]}}">More Car Details</a></p>
+      </div>
+      {% endif %}
+      <div class="buttons">
+        <!-- <button id="print"> -->
+        <!-- <a href="" onclick="printSection();">Print</a> -->
+        <!-- </button> -->
+      </div>
+    </div>
+    {% endblock %} {% block customscript %}
+    <script></script>
+    {% endblock %}
+  </body>
+</html>

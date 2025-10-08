@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    {% block title %}
+    <title class="title" id="stats">Admin Panel</title>
+    {% endblock %}
+  </head>
+
+  <body>
+    <div class="dashboardcontainer">
+      <div class="sidebar">
+        <div class="links">
+          <a
+            class="navigation-link"
+            id="workallot"
+            href="{{ url_for('workallotment')}}"
+            >Work Allotment</a
+          >
+          <a class="navigation-link" id="workhistory" href="/allotedwork"
+            >Work Completed</a
+          >
+          <a class="navigation-link" id="activework" href="/activeworks"
+            >Active Work</a
+          >
+          <a
+            class="navigation-link"
+            id="caruploading"
+            href="{{ url_for('caruploading') }}"
+            >Upload Cars</a
+          >
+          <a class="navigation-link" id="activework" href="/testridepending"
+            >Test Ride Active</a
+          >
+          <a class="navigation-link" id="bookedtestride" href="/bookedtestrides"
+            >Test Ride History</a
+          >
+        </div>
+        <div class="profile">
+          {% for i in admindetails %}
+          <img
+            style="background-color: white"
+            src="{{ url_for('static', filename='Images/website/adpro.png') }}"
+            alt=""
+          />
+          <a href="/adminlogout" id="adloginbtn">Logout</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% block container %}
+      <div class="admindetails">
+        {% for i in admindetails %}
+        <form
+          class="adminprofileform"
+          action="/admindashboard/adminprofileedit"
+          method="POST"
+        >
+          <div class="wrapped">
+            <h1>ADMIN DETAILS</h1>
+            <label for="adminid">
+              Admin Id
+              <input
+                type="text"
+                name="adminid"
+                id="adminid"
+                value="{{ i[0] }}"
+                style="pointer-events: none"
+              />
+            </label>
+            <label for="name">
+              Admin Name
+              <input type="text" name="name" id="name" value="{{ i[1] }}"
+            /></label>
+            <label for="email">
+              Admin Email
+              <input type="text" name="email" id="email" value="{{ i[2] }}"
+            /></label>
+          </div>
+          <!-- <div class="submitbutton">
+            <input type="submit" value="Submit" />
+          </div> -->
+        </form>
+      </div>
+      {% endfor %} {% endblock %}
+    </div>
+    {% block Script %}
+    <script>
+      let button = document.querySelector(".submitbutton");
+      button.addEventListener("click", function () {
+        location.reload();
+      });
+    </script>
+    <script src="{{url_for('static', filename='scripts/adminpanel.js')}}"></script>
+    {% endblock %}
+  </body>
+</html>

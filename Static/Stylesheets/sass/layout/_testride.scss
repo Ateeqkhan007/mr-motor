@@ -1,0 +1,75 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+
+.testrideheader{
+    margin: 10px;
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.testridecontainer{
+    width: 100%;
+    padding: 3%;
+    box-sizing: border-box;
+    display: flex;
+    form{
+        width: 70%;
+        display: flex;
+        padding: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        .header{
+            width: 100%;
+            h2{
+                font-size: 35px;
+
+            }
+            p{
+                margin: 0;
+                width: fit-content;
+                padding: 4px 5px;
+                border-radius: 3px;
+                margin-bottom: 10px;
+                background-color: $mild;
+            }
+        }
+        label{
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            height: 100px;
+            justify-content: space-evenly;
+            input{
+                width: 100%;
+
+            }
+            select{
+                width: 100%;
+            }
+        }
+        .submitbutton{
+            width: 100%;
+
+        }
+    }
+    .cardetails-container{
+        width: 30%;
+        padding: 10px;
+        background-color: $mild;
+        border-radius: 5px;
+        height: fit-content;
+        h3{
+            font-size: 24px;
+            width: 100%;
+            text-align: center;
+            margin: 10px;
+        }
+        p{
+            font-size: $lengthy-paragraph + 5;
+        }
+    }
+}

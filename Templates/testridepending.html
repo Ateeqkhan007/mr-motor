@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% extends 'admindashboard.html' %}
+    
+    {% block meta %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% endblock %}
+    {% block title %}
+    <title>Active Test Ride</title>
+    {% endblock %}
+</head>
+<body>
+    {% block container %}
+    <div class="dashboard">
+        <div class="workcontainer">
+            <table>
+                <tr>
+                    <th>Test Ride No</th>
+                    <th>Car</th>
+                    <th>Drivers License</th>
+                    <th>Date of Booking</th>
+                    <th>Date of Test Ride</th>
+                    <th>Details</th>
+                </tr>
+                {% for i in testride %}
+                {% if i[2] %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[9] }}</td>
+                    <td>{{ i[10] }}</td>
+                    <td>{{ i[11] }}</td>
+                    <td><a href="{{ 'testride/%s' %i[0] }}">Details</a></td>
+                </tr>
+                {% else %}
+                <p class="emptyrecord">No Record Found</p>
+                {% endif %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    {% endblock %}
+    {% block script %}
+    {% endblock %}
+</body>
+</html>

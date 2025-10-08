@@ -1,0 +1,146 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/functions.scss", "../abstracts/mixins.scss";
+
+.navigation-container {
+  @include navflex;
+  align-items: center;
+  height: 70px;
+}
+
+%listfont {
+  font-family: $header-font;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+li {
+  @extend %baldlists;
+  a {
+    @extend %baldlistsanchors;
+  }
+}
+
+.mainlogo {
+  width: 25%;
+}
+
+.nav-logo {
+  width: 150px;
+  margin: 5px 7% 5px 5px;
+}
+
+.navbar {
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  column-gap: 20px;
+  height: 100%;
+  padding: 5px;
+  box-sizing: border-box;
+  li {
+    padding: 3px 15px;
+    display: flex;
+    align-items: center;
+    a {
+      border-bottom: 3px solid white;
+      @extend %listfont;
+      display: flex;
+      // color: $optional;
+      span {
+        display: flex;
+        align-items: center;
+        padding-left: 5px;
+        img {
+          margin: auto;
+          transform: rotate(90deg);
+          width: 15px;
+        }
+      }
+    }
+  }
+  a:hover {
+    border-bottom: 3px solid $primary-color;
+  }
+}
+
+.userprofile {
+  position: relative;
+  z-index: 1;
+  img {
+    width: 50px;
+  }
+  .profile {
+    width: 150px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: -100px;
+    right: 5px;
+    padding: 5px 10px;
+    background-color: white;
+    visibility: hidden;
+    border: 1px solid $optional;
+    li:hover {
+      transform: scale(1.04);
+    }
+    li {
+      transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+      margin-top: 10px;
+      margin-bottom: 10px;
+      text-transform: capitalize;
+      padding-left: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #c7bca1;
+      a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        span {
+          margin-right: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          img {
+            width: 20px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.profile.active {
+  visibility: visible;
+  z-index: 1000;
+  pointer-events: all;
+}
+
+.optional {
+  display: flex;
+  width: 25%;
+  justify-content: flex-end;
+}
+
+.profile li:last-child {
+  border-bottom: 0px;
+}
+
+.fresh {
+  display: flex;
+  padding: 10px 5px;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  column-gap: 15px;
+  li {
+    padding: 8px 20px;
+    border-radius: 5px;
+    background-color: $primary-color;
+    a {
+      @extend %listfont;
+      color: $default-color;
+      font-size: 15px;
+      font-weight: 500;
+    }
+  }
+}

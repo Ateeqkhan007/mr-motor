@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% extends 'admindashboard.html' %} {% block title %}
+    <title class="title" id="workallot">Work Allotment</title>
+  </head>
+
+  <body>
+    {% endblock %} {% block container %}
+    <div class="dashboard">
+      <h1>Work Allotment</h1>
+      <form class="workallotment" action="/workallotment" method="POST">
+        <div class="wrapped">
+          <label for="employee"
+            >Select Employee
+            <select name="employee" id="employee">
+              {% for i in employee %}
+              <option value="{{ i[0] }}">{{ i[1] }} - {{ i[0] }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label for="taskselect"
+            >Task
+            <select name="taskselect" id="taskselect" required>
+              <option value="default">Select Task</option>
+              <option value="Test Ride">Test Ride</option>
+              <option value="Other Tasks">Other Tasks</option>
+            </select>
+          </label>
+          <label for="Date">
+            Select the Date
+            <input
+              type="date"
+              name="Date"
+              required
+              id="workallotmentdate"
+              min=""
+            />
+          </label>
+          <div class="hiddendates" style="display: none" id="testrideDates">
+            {% for i in testride %}
+            <p class="PendingTestrideDetails" id="{{ i[11] }}">{{ i[1] }}</p>
+            <p class="PendingTestrideId">{{ i[0] }}</p>
+            {% endfor %} {% for i in work %}
+            <p class="Workalloted">{{ i[7] }}</p>
+            {% endfor %}
+          </div>
+          <label for="testride" class="testride hidden" id="testride">
+            Test Rides
+            <select name="testride" id="testrideselect">
+              <option value="default">Available TestRides</option>
+            </select>
+          </label>
+          <label for="description"
+            >Description
+            <textarea name="description" id="" cols="30" rows="10"> </textarea>
+          </label>
+        </div>
+        <div class="submitbutton">
+          <input type="submit" id="action" value="Allot Work" />
+        </div>
+      </form>
+    </div>
+    {% endblock %} {% block Script %}
+    <script src="{{url_for('static', filename='scripts/workallotment.js')}}"></script>
+    {% endblock %}
+  </body>
+</html>

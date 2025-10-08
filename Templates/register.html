@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/home">
+        <img
+          class="form-logo"
+          src="{{url_for('static', filename='Images/website/mr motor redesigner.svg')}}"
+          alt=""
+      /></a>
+      <h1>Register</h1>
+      <form action="signup" method="post">
+        {% if message %}
+        <p>{{ message }}</p>
+        {% endif %} {{ form.fullname.label }} {{ form.fullname }} {{
+        form.email.label }} {{ form.email }} {{ form.password.label }} {{
+        form.password }} {{ form.confirm.label }} {{ form.confirm }} {% if
+        passmess %}
+        <p>{{ passmess }}</p>
+        {% endif %} {% if emailerror %}
+        <p>{{ emailerror }}</p>
+        {% endif %} {% if passworderror %}
+        <p>{{ passworderror }}</p>
+        {% endif %}
+        <label class="select" for="select"
+          >Select Hint
+          <div class="hint-container">
+            <img
+              src="{{url_for('static', filename='Images/website/ienv-icon.svg')}}"
+              alt=""
+              id="select-hint"
+            />
+            <div id="info" class="hint-info">
+              <p>
+                This field helps up store some info which later can be used for
+                validation
+              </p>
+            </div>
+          </div>
+        </label>
+        <select name="hint_type">
+          <option value="default">Select</option>
+          <option value="Favourite Food">Favourite food</option>
+          <option value="Pet Name">Pet Name</option>
+          <option value="Favourite Person">Favourite Person</option>
+          <option value="Favourite Place">Favourite Place</option>
+          <option value="Hint">Something that i can remember</option>
+          <label for="hint">Hint</label>
+          <input type="text" name="hint" placeholder="Enter the Hint" />
+        </select>
+        {% if hintmessage %}
+        <p>{{ hintmessage }}</p>
+        {% endif %}
+        <a href="/login">Already a member?</a>
+        {{ form.submit }} {{form.csrf_token }}
+      </form>
+    </div>
+    <script src="{{url_for('static', filename='scripts/main.js')}}"></script>
+  </body>
+</html>

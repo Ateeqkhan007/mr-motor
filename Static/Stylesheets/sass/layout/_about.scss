@@ -1,0 +1,123 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+.intro{
+  width: 95%;
+  height: 600px;
+  margin: auto;
+  border-radius: 15px;
+  background-image: url('../../Images/website/Landing\ image.svg');
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  img{
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+  }
+  .disc{
+    position: absolute;
+    width: 100%;
+    top: 30%;
+    h1{
+      font-size: 100px;
+      color: white;
+      margin-bottom: 0;
+  }
+    p{
+      font-size: $lengthy-paragraph + 10;
+      color: white;
+      width: 100%;
+      text-align: center;
+    }
+}
+}
+
+.aboutcontent{
+  width: 100%;
+  padding: 5%;
+  box-sizing: border-box;
+  h2{
+    font-size: 35px;
+    text-decoration: 3px underline $primary-color;
+    font-size: $header-font;
+    font-weight: 600;
+  }p{
+    font-size: $lengthy-paragraph + 5;
+    line-height: 1.2em;
+    
+  }
+}
+
+.images{
+  width: 95%;
+  margin: auto;
+  .firstsection{
+    width: 100%;
+    height: 550px;
+    display: flex;
+    img{
+      width: 65%;
+      border-radius: 10px;
+      height: 100%;
+    }
+    .minisection{
+      width: 48%;
+      height: 100%;
+      display: flex;
+      border-radius: 10px;
+      justify-content: flex-start;
+      align-items: flex-end;
+      flex-direction: column;
+      img{
+        width: 95%;
+        height: 50%;
+      }
+    }
+  }
+  .secondsection{
+    width: 100%;
+    height: 480px;
+    display: flex;
+    img{
+      width: 49%;
+      border-radius: 10px;
+      height: 100%;
+    }
+  }
+}
+
+.qualityassurance{
+  width: 100%;
+  padding: 5%;
+  box-sizing: border-box;
+  margin: auto;
+  h2{
+    font-size: 35px;
+    text-decoration: 3px underline $primary-color;
+    font-size: $header-font;
+    font-weight: 600;
+  }
+  .qualitycontainer{
+    width: 100%;
+    display: flex;
+    img{
+      width: 30%;
+    }
+    .disc{
+      width: 69%;
+      h4{
+        font-size: 25px;
+        text-decoration: 3px underline $primary-color;
+        font-family: $header-font;
+        font-weight: 600;
+      }
+      p{
+        font-size: $lengthy-paragraph + 5;
+        line-height: 1.2em;
+      }
+    }
+  }
+}

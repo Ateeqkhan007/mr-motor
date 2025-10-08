@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  {% extends 'index.html' %}
+  <head>
+    {% block meta %}
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% endblock %} {% block title %}
+    <title>Products</title>
+    {% endblock %}
+  </head>
+
+  <body>
+    {% block container %}
+    <h1>CARS</h1>
+    <div class="carcontainer">
+      <!--   <div class="filter">
+            <form action="products" method="POST">
+                <h2>Filter</h2>
+                <p>Price</p>
+                <input type="range" name="price" value="0" id="range" min="100000" max="20000000" step="50000">
+                <p id="output">&#8377; 5,00,000</p>
+                <p>Brand</p>
+                <select name="brand" id="brand">
+                    <option value="">Default</option>
+                    {% for i in brands %}
+                    <option value="{{ i[0] }}">{{ i[0] }}</option>
+                    {% endfor %}
+                </select>
+                <p>Model</p>
+                <input type="range" name="modelyear" value="0" id="yearrange" min="1990" max="2022" step="1">
+                <p id="yearoutput" class="">2022</p>
+                <p>Type</p>
+                <select name="cartype" id="type">
+                    <option value="">Car Type</option>
+                    <option value="SUV">SUV</option>
+                    <option value="HatchBack">HatchBack</option>
+                    <option value="Coupe">Coupe</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Sports">Sports</option>
+            <option value="Convertible">Convertible</option>
+            <option value="CrossOver">Cross over</option>
+            <option value="MiniVan">Mini Van</option>
+            <option value="StationWagon">Station Wagon</option>
+                    </select>
+<input type="submit" value="Submit">
+            </form>
+        </div> -->
+      <div class="main-container" style="width: 100%">
+        <div class="cars">
+          {% if message %}
+          <p>{{ message }}</p>
+          {% endif %} {% for i in cars %}
+          <div class="card" id="productcard">
+            <input
+              type="hidden"
+              class="extension"
+              id="extension"
+              value="{{ i[17] }}"
+            />
+            <input
+              type="hidden"
+              class="brandname"
+              id="brandname"
+              value="{{ i[1] }}"
+            />
+            <input
+              type="hidden"
+              class="extension"
+              id="carname"
+              value="{{ i[0] }}"
+            />
+            <!-- <img src="{{url_for('static', filename='Images/uploads/' + i[1] + '/' + i[0] + '/' + '1.' + 'jpg')}}" alt=""> -->
+            <div class="imgcontainer" id="imagecreation"></div>
+            <div class="aboutcars">
+              <h6>{{ i[15] }}</h6>
+              <p class="idname">{{ i[1] }}</p>
+              <div class="characteristics">
+                <div class="spIcons">
+                  <img
+                    src="{{url_for('static', filename='Images/website/HomePage Icons/ac.svg')}}"
+                    alt=""
+                  />
+                  <p>AC</p>
+                </div>
+                <div class="spIcons">
+                  <img
+                    src="{{url_for('static', filename='Images/website/HomePage Icons/engine.svg')}}"
+                    alt=""
+                  />
+                  <p>{{ i[19] }}</p>
+                </div>
+                <div class="spIcons">
+                  <img
+                    src="{{url_for('static', filename='Images/website/HomePage Icons/fuel.svg')}}"
+                    alt=""
+                  />
+                  <p>{{ i[8] }}</p>
+                </div>
+                <div class="spIcons">
+                  <img
+                    src="{{url_for('static', filename='Images/website/HomePage Icons/spark.svg')}}"
+                    alt=""
+                  />
+                  <p>{{ i[20] }}</p>
+                </div>
+              </div>
+              <div class="action-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                <a href="{{ '/products/%s' %i[0] }}" style="flex: 1; background: #f8f9fa; color: #333; padding: 10px 15px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 500;">Know More</a>
+                <a href="{{ '/checkout/%s' %i[0] }}" style="flex: 1; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #333; padding: 10px 15px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 600;">🛒 Buy Now</a>
+                <a href="{{ '/booktestdrive/%s' %i[0] }}" style="flex: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 10px 15px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 600;">🚗 Test Drive</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% endblock %} {% block customscript %}
+    <script src="{{url_for('static', filename='scripts/products.js')}}"></script>
+    {% endblock %}
+  </body>
+</html>

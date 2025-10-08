@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{url_for('static', filename='Stylesheets/css/style.css')}}" />
+  <title>Admin Login</title>
+</head>
+
+<body>
+  <div class="container">
+    <img class="form-logo" src="{{url_for('static', filename='Images/website/Mr.Motor Circular Logo.svg')}}" alt="" />
+    <img class="admin-image" src="{{url_for('static', filename='Images/website/adminstrator.svg')}}" alt="" />
+    <h1 class="admin-header">Admin</h1>
+    <form action="/adlogin" method="POST">
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" />
+      {% if message %}
+       <p class="errormessage">{{ message }}</p>
+      {% endif %}
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" />
+      <input type="submit" value="Login" />
+    </form>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="form-logo"
+        src="{{url_for('static', filename='Images/website/Mr.Motor Circular Logo.svg')}}"
+        alt=""
+      />
+      <img
+        src="{{url_for('static', filename='Images/website/Hint-images/' + hint[1]|string + '.png')}}"
+        alt=""
+        class="login-image"
+      />
+      <p>Enter the Name of your favourite {{ hint[1] }}</p>
+      <form action="hintchecker" method="post">
+        <input type="text" placeholder="{{ hint[1] }}" name="hintanswer" />
+        <input type="submit" value="Next" />
+      </form>
+    </div>
+    {% if message %} {{ message }}
+    <a href="register">Register</a>
+    {% endif %}
+  </body>
+</html>

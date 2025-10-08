@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% extends 'index.html' %}
+    {% block meta %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% endblock %}
+    {% block stylesheet %}
+    {% endblock %}
+    {% block title %}
+    <title>About - Mr. Motor</title>
+    {% endblock %}
+</head>
+<body>
+    {% block container %}
+    <div class="intro">
+        <div class="disc">
+        <h1 class="aboutheader">Mr. Motor</h1>
+        <p>Eye it - Try it - Buy it</p>
+    </div>
+    </div>
+    <div class="aboutcontent">
+
+        <h2 class="aboutdescription">About us</h2>
+        <p>Welcome to Mr. Motor, your one-stop-shop for high-quality pre-owned cars! At Mr. Motor, we take pride in offering a wide selection of reliable and affordable vehicles to suit all tastes and budgets.
+
+Our team of experienced professionals has years of experience in the automotive industry and we are dedicated to helping you find the perfect car to fit your needs. We understand that buying a car can be a daunting task, which is why we strive to make the process as simple and hassle-free as possible.
+
+At Mr. Motor, we only sell cars that meet our strict standards of quality and reliability. All of our vehicles undergo a thorough inspection process to ensure that they are in top condition before they hit our lot. We also offer a variety of financing options to make it easy for you to get behind the wheel of your dream car.
+
+Customer satisfaction is our top priority at Mr. Motor, which is why we offer a range of services to help you maintain your vehicle and keep it running smoothly. Our service center is staffed by certified technicians who use state-of-the-art equipment to provide top-notch service and repairs.
+
+So whether you're in the market for a compact sedan, a spacious SUV, or anything in between, Mr. Motor has got you covered. Visit us today and discover why we are the go-to destination for pre-owned cars in town!
+</p></div>
+    <div class="qualityassurance">
+    <h2 class="aboutdescription">Qualities</h2>
+    <div class="qualitycontainer">
+        <img src="{{url_for('static', filename='Images/website/detective.svg')}}" alt="">
+        <div class="disc">
+        <h4>Inspection</h4>
+        <p>Our Cars are inspected by a certified mechanic to ensure that it meets certain quality standards. This inspection may cover items such as the engine, transmission, brakes, suspension, and tires.</p>
+    </div>
+</div>
+    <div class="qualitycontainer">
+        <div class="disc">
+            <h4>Warranty</h4>
+            <p>Our cars come with a warranty that covers certain repairs or defects for a certain period of time or number of miles.</p>
+        </div>
+        <img src="{{url_for('static', filename='Images/website/quality.svg')}}" alt="">
+</div>
+    <div class="qualitycontainer">
+        <img src="{{url_for('static', filename='Images/website/history.svg')}}" alt="">
+        <div class="disc">
+        <h4>Vehicle history report</h4>
+        <p>A vehicle history report provides information about the car's past ownership, accident history, and maintenance records. This can help buyers make an informed decision about the quality of the car.</p>
+    </div>
+    </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

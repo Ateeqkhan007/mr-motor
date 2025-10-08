@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    <title>Employee Login</title>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="form-logo"
+        src="{{url_for('static', filename='Images/website/Mr.Motor Circular Logo.svg')}}"
+        alt=""
+      />
+      <img
+        src="{{url_for('static', filename='Images/website/employee.svg')}}"
+        alt=""
+        class="emp-image"
+      />
+      <form action="emplog" method="post">
+        {{ form.empid.label }} {{ form.empid(placeholder='EMPMR000000123') }} {{
+        form.password.label }} {{ form.password }} {{ form.submit }} {{
+        form.csrf_token }}
+      </form>
+      {% if message %}
+      <p class="error-message">{{ message }}</p>
+      {% endif %}
+    </div>
+  </body>
+</html>

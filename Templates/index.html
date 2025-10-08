@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% block meta %}
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% endblock %} {% block bootstrap %} {% endblock %}
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    {% block title %}
+    <title>MR. Motor - Home Page</title>
+    {% endblock %}
+  </head>
+
+  <body>
+    <div class="navigation-container">
+      <a class="mainlogo" href="/home"
+        ><img
+          class="nav-logo"
+          src="{{url_for('static', filename='Images/website/mr motor redesigner.svg')}}"
+          alt=""
+      /></a>
+      <div class="navbar">
+        <!-- <li><a href="/about">About</a></li> -->
+        <li>
+          <a href="/products"
+            >Buy<span
+              ><img
+                src="{{url_for('static', filename='Images/website/arrow.png')}}"
+                alt="" /></span
+          ></a>
+        </li>
+        {% if 'username' in session %}
+        <li><a href="/sellcars">Sell</a></li>
+        {% else %}
+        <li><a href="/login">Sell</a></li>
+        {% endif %}
+        <li><a href="/finance">Finance</a></li>
+        <li><a href="/testdrive_list">Test Drive</a></li>
+        <!-- <li><a href="/about">Dealers</a></li> -->
+      </div>
+      <div class="optional">
+        {% if 'username' in session %}
+        <div class="userprofile" id="profileRing">
+          <img
+            class="profile-image"
+            src="{{url_for('static', filename='Images/website/user-icon.svg')}}"
+            alt=""
+          />
+          <div class="profile" id="userprofile">
+            <li>
+              <a href="/mytestrides"
+                ><span
+                  ><img
+                    src="{{url_for('static', filename='Images/website/Miscellinous icons/test.png')}}"
+                    alt="" /></span
+                ><span>TestRide</span></a
+              >
+            </li>
+            <!-- <li>
+              <a href="/mytestrides"
+                ><span
+                  ><img
+                    src="{{url_for('static', filename='Images/website/Miscellinous icons/wishlist.png')}}"
+                    alt="" /></span
+                >Wishlist<span></span
+              ></a>
+            </li> -->
+            <li>
+              <a href="/my-orders"
+                ><span
+                  ><img
+                    src="{{url_for('static', filename='Images/website/Miscellinous icons/sell.png')}}"
+                    alt="" /></span
+                ><span>My Orders</span></a
+              >
+            </li>
+            <li>
+              <a href="/sellcars"
+                ><span
+                  ><img
+                    src="{{url_for('static', filename='Images/website/Miscellinous icons/sell.png')}}"
+                    alt="" /></span
+                ><span>Sell Cars</span></a
+              >
+            </li>
+            <li>
+              <a href="/logout"
+                ><span
+                  ><img
+                    src="{{url_for('static', filename='Images/website/Miscellinous icons/logout.png')}}"
+                    alt="" /></span
+                ><span>Logout</span></a
+              >
+            </li>
+          </div>
+        </div>
+        {% else %}
+        <div class="fresh">
+          <li class="login-signup"><a href="login">Login</a></li>
+          <li class="login-signup"><a href="/register">Signup</a></li>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% block container %}
+    <div class="indexcontainer">
+      <div class="indexcontent">
+        <h1>Find Your Dream Car</h1>
+        <p>
+          Find the best car for you. Discover the best deals on cars, trucks,
+          and more.
+        </p>
+        <!-- <div class="searchbar">
+          <input type="text" placeholder="Search for your dream car" />
+          <button>
+            <img
+              src="{{url_for('static', filename='Images/website/search.svg')}}"
+              alt=""
+            />
+          </button>
+        </div> -->
+      </div>
+    </div>
+    <div class="qualities">
+      <div class="trust-indi">
+        <a href="/products"
+          ><img
+            src="{{url_for('static', filename='Images/website/1.png')}}"
+            alt=""
+        /></a>
+      </div>
+      <div class="trust-indi">
+        <a href="products"
+          ><img
+            src="{{url_for('static', filename='Images/website/2.png')}}"
+            alt=""
+        /></a>
+      </div>
+      <div class="trust-indi">
+        <a href="/finance"
+          ><img
+            src="{{url_for('static', filename='Images/website/3.png')}}"
+            alt=""
+        /></a>
+      </div>
+      <div class="trust-indi">
+        <a href="/sellcars"
+          ><img
+            src="{{url_for('static', filename='Images/website/4.png')}}"
+            alt=""
+        /></a>
+      </div>
+    </div>
+    <div class="features">
+      <h2>Why Mr.Motor?</h2>
+      <div class="feature">
+        <img
+          src="{{url_for('static', filename='Images/website/guarantee.png')}}"
+          alt=""
+        />
+        <div class="fcontent">
+          <h2>100% Assured Cars</h2>
+          <p>
+            Explore our collection of 100% assured cars, ensuring reliability
+            and peace of mind for your next vehicle purchase.
+          </p>
+        </div>
+      </div>
+      <div class="feature">
+        <img
+          src="{{url_for('static', filename='Images/website/home-delivery.png')}}"
+          alt=""
+        />
+        <div class="fcontent">
+          <h2>Home Delivery</h2>
+          <p>
+            Enjoy the convenience of home delivery when you buy a car from us,
+            saving you time and effort.
+          </p>
+        </div>
+      </div>
+      <div class="feature">
+        <img
+          src="{{url_for('static', filename='Images/website/testride.png')}}"
+          alt=""
+        />
+        <div class="fcontent">
+          <h2>Testride at Door Steps</h2>
+          <p>
+            Experience the luxury of test driving a car right at your doorstep,
+            making it convenient and hassle-free.
+          </p>
+        </div>
+      </div>
+      <div class="feature">
+        <img
+          src="{{url_for('static', filename='Images/website/audit.png')}}"
+          alt=""
+        />
+        <div class="fcontent">
+          <h2>Hasselless PaperWork</h2>
+          <p>
+            Say goodbye to paperwork hassles as we handle all the necessary
+            documentation for a seamless car buying process.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="featured-cars">
+      <h2>Explore Our Top Deals from Top Dealers</h2>
+      <div class="products-container" id="featuredContainer">
+        {% for product in featuredcars %}
+        <p id="product-data" style="display: none">{{ product }}</p>
+        <p id="extensions" style="display: none">{{ product[17] }}</p>
+        <p id="imgpath" style="display: none">{{ product[2] }}</p>
+        {% endfor %}
+      </div>
+    </div> -->
+    {% endblock %}
+    <div class="featured-sample"></div>
+    {% block customscript %}
+    <script src="{{url_for('static', filename='scripts/home.js')}}"></script>
+    {% endblock %}
+    <script src="{{url_for('static', filename='scripts/frequent.js')}}"></script>
+  </body>
+</html>

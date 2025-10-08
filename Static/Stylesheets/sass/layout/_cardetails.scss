@@ -1,0 +1,101 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+.cardisplaycontainer{
+    width: 100%;
+    padding: 3% 3% 10px;
+    height: 500px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+        .carousel{
+            width: 55%;
+            height: 100%;
+        .carousel-inner{
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        }
+        .cardetailscontainer{
+            width: 42%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        h2{
+            font-size: 80px !important;
+            font-family: $header-font !important;
+        }
+        p{
+            font-size: 20px;
+            font-family: $lengthy-paragraph;
+            margin-bottom: 20px;
+        }
+        button{
+            @include button('normal', 100%);
+        a{
+            color: white;
+            text-decoration: none;
+        }
+        }
+        }
+        
+}
+
+.specificationheader{
+    width: 100%;
+    padding: 4% 5% 10px;
+    font-size: $sub-header;
+    font-family: $header-font;
+    font-weight: 500;
+    text-decoration: 4px underline $primary-color;
+}
+
+.specificationContainer{
+    width: 100%;
+    padding: 2% 5%;
+    column-gap: 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    .spec{
+        width: 150px;
+        height: 150px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 70px;
+        img{
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        .specheader{
+            width: 100%;
+            padding: 5px 8px;
+            background-color: black;
+            color: white;
+            font-size: $lengthy-paragraph + 3;
+            border-radius: 5px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            margin-bottom: 0px;
+            font-family: $paragraph-font;
+        }
+        p{
+            text-align: center;
+            margin-bottom: 5px;
+            background-color: $mild;
+            width: 100%;
+            border-radius: 5px;
+            font-size: $lengthy-paragraph + 1;
+            padding: 4px;
+            font-family: $paragraph-font;
+        }
+    }
+}

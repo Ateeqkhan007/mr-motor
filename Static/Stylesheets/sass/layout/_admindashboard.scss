@@ -1,0 +1,238 @@
+@import "../abstracts/colors.scss", "../abstracts/fonts.scss",
+  "../abstracts/mixins.scss", "../abstracts/functions.scss";
+
+@import "../components/buttons.scss";
+
+.dashboardcontainer {
+  width: 100%;
+  padding: 0.5% 1%;
+  padding-bottom: 0;
+  box-sizing: border-box;
+  .sidebar {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 25px;
+    height: 50px;
+    display: flex;
+    flex-direction: row;
+    background-color: $mild;
+    justify-content: space-between;
+    .profile {
+      box-sizing: border-box;
+      font-family: $paragraph-font;
+      font-size: 18px;
+      text-align: center;
+      position: relative;
+      p {
+        font-family: $paragraph-font;
+        font-size: 18px;
+        color: $default-color;
+      }
+      img {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        left: -131px;
+        top: 2px;
+        z-index: 1000;
+        margin-right: 40px;
+        border-radius: 50%;
+      }
+      a {
+        display: block;
+        width: 80px;
+        padding: 12px;
+        color: white;
+        padding-left: 40px;
+        text-decoration: none;
+        background-color: $primary-color;
+        border-radius: 25px;
+        position: absolute;
+        top: 0px;
+        box-sizing: content-box;
+        right: 0px;
+      }
+    }
+    .links {
+      box-sizing: border-box;
+      display: flex;
+      column-gap: 10px;
+
+      a {
+        display: block;
+        width: fit-content;
+        padding: 10px 15px;
+        height: 40px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        font-size: $lengthy-paragraph;
+        font-family: $paragraph-font;
+        color: black;
+        text-decoration: none;
+        border-radius: 25px;
+        // transition: background-color 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+      a:hover {
+        color: $mild;
+        background-color: $primary-color;
+      }
+      a.active {
+        color: $mild;
+        background-color: $primary-color;
+      }
+    }
+    button {
+      @include button("normal", 100%);
+      background-color: white;
+      align-self: flex-end;
+      a {
+        @include baldlistsanchors();
+        font-size: 17px;
+        font-weight: 600;
+      }
+    }
+  }
+  .dashboard {
+    width: 100%;
+    height: 100%;
+    min-height: 97vh;
+    padding: 10px;
+    margin-top: 10px;
+    box-sizing: border-box;
+    background-color: transparent;
+    border-radius: 5px;
+    h1 {
+      width: 100%;
+      font-size: 25px;
+      font-weight: 600;
+      text-align: left;
+    }
+  }
+}
+
+.admindetails {
+  height: 100%;
+}
+
+.adminprofileform,
+.workallotment,
+.adminpaneforms {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px;
+  align-content: space-between;
+  flex-direction: row;
+  min-height: 90vh;
+  border-radius: 5px;
+  .wrapped {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scroll-snap-type: proximity;
+    display: flex;
+    column-gap: 5%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    flex-direction: row;
+    height: 590px;
+    h1 {
+      width: 100%;
+      font-size: 40px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    label {
+      width: 40%;
+      margin-bottom: 40px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+
+      input,
+      select {
+        margin-top: 10px;
+      }
+    }
+    p {
+      width: 100%;
+      font-size: 24px;
+    }
+  }
+  .submitbutton {
+    width: 100%;
+    padding-right: 20px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+textarea {
+  @include inputcontainer(0);
+  width: 100% !important;
+  min-height: 200px;
+  margin-top: 10px;
+}
+
+.active {
+  pointer-events: none;
+  background-color: $default-color;
+}
+
+.timeerror {
+  position: absolute;
+  padding: 10px;
+  margin: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+input[type="date"] {
+  cursor: pointer;
+}
+
+input#file-upload-button {
+  background-color: antiquewhite;
+}
+
+.testrides {
+  width: 100%;
+  height: 690px;
+  overflow: scroll;
+  overflow-x: hidden;
+  border-radius: 5px;
+  position: relative;
+  background-color: $default-color;
+  table {
+    tr:nth-child(1) {
+      position: sticky;
+      top: 0;
+      left: 0;
+    }
+  }
+  .emptymessage {
+    position: absolute;
+    font-size: $lengthy-paragraph + 5;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.workcontainer {
+  background-color: $default-color;
+  position: relative;
+  height: 100%;
+  .emptyrecord {
+    position: absolute;
+    top: 50%;
+    left: -50%;
+    transform: translateX(-50%);
+  }
+}
+// Styling the workallotment

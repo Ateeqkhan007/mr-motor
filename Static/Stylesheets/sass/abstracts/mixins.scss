@@ -1,0 +1,22 @@
+@mixin centerdiv() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+%baldlistsanchors {
+  text-decoration: none;
+  color: black;
+  // font-family: $paragraph-font;
+}
+
+@mixin baldlistsanchors() {
+  text-decoration: none;
+  color: black;
+  // font-family: $paragraph-font;
+}
+
+%baldlists {
+  list-style: none;
+}

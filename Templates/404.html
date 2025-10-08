@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='Stylesheets/css/style.css')}}"
+    />
+    <title>Page Not Found</title>
+  </head>
+  <body>
+    <div class="errorcontainer">
+      <img
+        src="{{url_for('static', filename='Images/website/404.svg')}}"
+        alt=""
+      />
+      <h1 class="errorheader">PAGE NOT FOUND</h1>
+      <p>We couldn't find what you car searching for</p>
+      <p>Try Searching again</p>
+    </div>
+  </body>
+</html>

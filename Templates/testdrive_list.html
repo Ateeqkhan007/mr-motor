@@ -1,0 +1,185 @@
+{% extends 'index.html' %}
+
+{% block container %}
+<div class="testdrive-header">
+  <h1>🚗 Book a Test Drive</h1>
+  <p>Choose from our available cars and schedule your test drive</p>
+</div>
+
+<div class="cars-grid">
+  {% for car in cars %}
+  <div class="car-card">
+    <img src="{{ url_for('static', filename='Images/uploads/' + (car[17]|string|replace('["', '')|replace('"]', '') if car[17] and car[17] != 'None' else 'default-car.jpg')) }}" alt="Car Image" class="car-image" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5DYXIgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg=='">
+    <div class="car-info">
+      <div class="car-title">{{ car[14] }} {{ car[15] }}</div>
+      
+      <div class="car-details">
+        <div class="detail-item">
+          <span>🎨</span>
+          <span>{{ car[11] }}</span>
+        </div>
+        <div class="detail-item">
+          <span>⛽</span>
+          <span>{{ car[12] }}</span>
+        </div>
+        <div class="detail-item">
+          <span>📅</span>
+          <span>{{ car[13] }}</span>
+        </div>
+        <div class="detail-item">
+          <span>🏃</span>
+          <span>{{ car[14] }} km</span>
+        </div>
+        <div class="detail-item">
+          <span>📍</span>
+          <span>{{ car[22] }}</span>
+        </div>
+        <div class="detail-item">
+          <span>🔧</span>
+          <span>{{ car[18] }}</span>
+        </div>
+      </div>
+      
+      <div class="car-price">₹{{ "{:,}".format(car[4]|int) if car[4] else "Price not available" }}</div>
+      
+      <a href="{{ '/booktestdrive/%s' % car[0] }}" class="testdrive-btn">
+        📅 Book Test Drive
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+  
+  {% if not cars %}
+  <div class="no-cars">
+    <h3>No cars available for test drive</h3>
+    <p>Please check back later or contact us for more information.</p>
+  </div>
+  {% endif %}
+</div>
+
+<style>
+.testdrive-header {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.testdrive-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.testdrive-header p {
+  font-size: 18px;
+  color: #666;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.car-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+.car-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.car-info {
+  padding: 24px;
+}
+
+.car-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.car-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.car-price {
+  font-size: 24px;
+  font-weight: 800;
+  color: #667eea;
+  margin: 16px 0;
+}
+
+.testdrive-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.testdrive-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+.no-cars {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.no-cars h3 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .testdrive-header h1 {
+    font-size: 28px;
+  }
+}
+</style>
+
+{% endblock %}

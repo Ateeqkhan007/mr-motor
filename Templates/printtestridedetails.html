@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='Stylesheets/css/print.css')}}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="header">
+    <h2>Mr. Motor</h2>
+    
+    </div>
+    <div class="userdetails">
+        <p>Name: {{ user[1] }}</p>
+        <p>Email: {{ user[2] }}</p>
+    </div>
+    <div class="testridedetails">
+        <table>
+            <tr>
+                <th>Test Ride Id</th>
+                <th>Car Name</th>
+                <th>Driverslicence</th>
+                <th>Test Ride Date</th>
+                <th>Booking Date</th>
+            </tr>
+            <tr>
+                    <td>{{ testridedetails[0] }}</td>
+                    <td>{{ cardetails[15] }}</td>
+                    <td>{{ testridedetails[9] }}</td>
+                    <td>{{ testridedetails[11] }}</td>
+                    <td>{{ testridedetails[10] }}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="cardetails">
+        <h3>Car Details</h3>
+        <p>Car Name: {{ cardetails[15] }}</p>
+        <p>Brand: {{ cardetails[1] }}</p>
+        <p>Color: {{ cardetails[11] }}</p>
+        <p>Model year: {{ cardetails[14] }}</p>
+        <p>Car type: {{ cardetails[12] }}</p>
+    </div>
+    <script>
+        window.print();
+    </script>
+</body>
+</html>

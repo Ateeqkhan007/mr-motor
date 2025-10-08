@@ -1,0 +1,23 @@
+@import "fonts.scss", "colors.scss";
+
+@mixin message($type) {
+  width: fit-content;
+  padding: 5px 15px;
+  color: $default-color;
+  border-radius: 3px;
+  font-weight: $paragraph-font;
+  @if $type == "error" {
+    background-color: $errorcolor;
+  } @else {
+    color: black;
+    background-color: $successcolor;
+  }
+}
+
+@mixin navflex {
+  width: 100%;
+  padding: 5px 5%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+}
