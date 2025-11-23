@@ -31,9 +31,10 @@
                     <td>{{ i[0] }}</td>
                     <td>{{ i[1] }}</td>
                     <td>{{ i[2] }}</td>
-                    <td>{{ i[6] }}</td>
-                    {% if i[7] %}
+                    {# i[7] = allotment_date, i[6] = testride_id #}
                     <td>{{ i[7] }}</td>
+                    {% if i[6] %}
+                    <td>{{ i[6] }}</td>
                     {% else %}
                     <td>N/A</td>
                     {% endif %}

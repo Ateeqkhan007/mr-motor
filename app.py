@@ -666,12 +666,9 @@ def emplogout():
 @app.route("/products", methods=["GET", "POST"])
 def products():
     curs = conn.cursor(buffered=True)
-    # Show all cars (bymrm = 1 means available, bymrm = 0 means sold)
-    # Filter out cars listed by current user if logged in
-    if 'userid' in session:
-        curs.execute("SELECT * FROM `car_details` WHERE bymrm = 1 AND userid != %s", [session['userid']])
-    else:
-        curs.execute("SELECT * FROM `car_details` WHERE bymrm = 1")
+    # Show all available cars (bymrm = 1 means available, bymrm = 0 means sold)
+    # Include cars listed by the current user as well, so they can see their own listings
+    curs.execute("SELECT * FROM `car_details` WHERE bymrm = 1")
     cars = curs.fetchall()
     curs.execute("SELECT DISTINCT brand FROM `car_details`")
     brands = curs.fetchall();
@@ -688,11 +685,9 @@ def products():
             'modelyear': "modelyear = " + "'" + carmodelyear + "'"
         }
         
-        # Build filtered query with user exclusion
+        # Build filtered query
         # bymrm = 1 means available cars
         base_filter = "bymrm = 1"
-        if 'userid' in session:
-            base_filter += f" AND userid != {session['userid']}"
         
         query = f"SELECT * from car_details WHERE {base_filter}"
         additional_filters = []
@@ -1071,7 +1066,7 @@ def userselling():
             extensionsInJson = json.dumps(extensions)
             curs.execute(
             "INSERT INTO `car_details` ( `id`, `brand`, `imgpath`, `ontestride`, `price`, `cubic_Capacity`, `cylinders_count`, `engine_model`, `fueltype`, `mileage`, `transmission`, `color`, `cartype`, `tank_capacity`, `modelyear`, `Carname`, `imagecount`, `extensions`, `kmdriven`, `seats`, `doors`, `drivetype`, `registerationstate`, `registerationYear`, `userid`, `bymrm`) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s );",
-            [folder, brandname, path, 0, price, cubicCapacity, cylinders, engineModel, fuel, mileage, transmission, color, cartype, fuelcapacity, modelyear, carname, filecount, extensionsInJson, kmdriven, Seats, Doors, Drive_type, registration, registrationyear, user, 0],
+            [folder, brandname, path, 0, price, cubicCapacity, cylinders, engineModel, fuel, mileage, transmission, color, cartype, fuelcapacity, modelyear, carname, filecount, extensionsInJson, kmdriven, Seats, Doors, Drive_type, registration, registrationyear, user, 1],
             )
         
             conn.commit()
